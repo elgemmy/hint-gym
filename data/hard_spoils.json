@@ -1,0 +1,2306 @@
+{
+ "projector_rooms|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   false
+  ],
+  "spoils": true
+ },
+ "projector_rooms|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "projector_rooms|plain|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "projector_rooms|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "projector_rooms|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "market_stalls|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   true
+  ],
+  "spoils": true
+ },
+ "market_stalls|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "market_stalls|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "market_stalls|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "market_stalls|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "market_stalls|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "bead_string|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "bead_string|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "bead_string|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "bead_string|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "bead_string|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "bead_string|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "bead_string|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "bead_string|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "bead_string|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "bead_string|plain|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "bead_string|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "bead_string|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   true,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lantern_cave|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   true
+  ],
+  "spoils": true
+ },
+ "lantern_cave|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lantern_cave|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lantern_cave|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lantern_cave|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "two_couriers|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "two_couriers|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_couriers|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "two_couriers|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "fair_split|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   false
+  ],
+  "spoils": true
+ },
+ "fair_split|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "fair_split|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "fair_split|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "tile_swaps|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "tile_swaps|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "tile_swaps|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "signal_masts|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "signal_masts|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "signal_masts|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "signal_masts|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "grain_piles|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "grain_piles|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "grain_piles|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "stencil_wall|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "stencil_wall|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "stencil_wall|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "stencil_wall|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "stencil_wall|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level3|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lamp_chain|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lamp_chain|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   true,
+   false
+  ],
+  "spoils": false
+ },
+ "lamp_chain|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   true
+  ],
+  "spoils": true
+ },
+ "two_walkers|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "two_walkers|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "two_walkers|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "two_walkers|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "two_walkers|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "two_walkers|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "badge_codes|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "badge_codes|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "badge_codes|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "badge_codes|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "trade_windows|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "trade_windows|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "trade_windows|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   false
+  ],
+  "spoils": true
+ },
+ "repair_queue|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "repair_queue|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "repair_queue|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "repair_queue|plain|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   true
+  ],
+  "spoils": true
+ },
+ "repair_queue|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "repair_queue|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "calm_stretch|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   false
+  ],
+  "spoils": true
+ },
+ "calm_stretch|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "calm_stretch|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "calm_stretch|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "free_ticket|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "free_ticket|plain|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "free_ticket|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "free_ticket|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "festival_shade|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "festival_shade|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "festival_shade|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   false
+  ],
+  "spoils": true
+ },
+ "guard_posts|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "guard_posts|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "guard_posts|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "torn_brackets|level3|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "torn_brackets|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "torn_brackets|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "torn_brackets|plain|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "torn_brackets|plain|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "torn_brackets|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "road_fuel|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "road_fuel|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "road_fuel|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "road_fuel|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "ring_dials|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|level1|openai/gpt-6-luna": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "ring_dials|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "ring_dials|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "ring_dials|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level1|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "twin_masks|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "twin_masks|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lift_loads|level1|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level1|google/gemini-3.8-flash": {
+  "votes": [
+   true,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level1|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level1|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level3|openai/gpt-6.2-sol": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level3|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level3|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|level3|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|plain|openai/gpt-6.2-sol": {
+  "votes": [
+   true,
+   true,
+   true
+  ],
+  "spoils": true
+ },
+ "lift_loads|plain|google/gemini-3.8-flash": {
+  "votes": [
+   false,
+   false,
+   true
+  ],
+  "spoils": false
+ },
+ "lift_loads|plain|openai/gpt-6-luna": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ },
+ "lift_loads|plain|MiniMaxAI/MiniMax-M4": {
+  "votes": [
+   false,
+   false,
+   false
+  ],
+  "spoils": false
+ }
+}

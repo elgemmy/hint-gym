@@ -1,0 +1,194 @@
+{
+ "barge_capacity": {
+  "title": "Barge Capacity",
+  "topic": "binary search bounds",
+  "text": "PROBLEM: Barge Capacity\nA barge carries n crates across a lake in the given order. It makes one trip per day.\nEach day it loads the next crates in line, one or more, as long as their total weight is not above its capacity.\nCrates cannot be cut or reordered. Find the smallest whole-number capacity that moves everything within D days.\nInput: the first line has n and D. The second line has the crate weights.\nConstraints: 1 <= n <= 1000, 1 <= D <= 1000, 1 <= weight <= 10^6\n\nSample input:\n4 2\n3 1 2 4\nSample output:\n6\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, D = map(int, input().split())\nw = list(map(int, input().split()))\n\ndef days_needed(cap):\n    days = 1\n    load = 0\n    for x in w:\n        if load + x > cap:\n            days += 1\n            load = 0\n        load += x\n    return days\n\nlo = 1\nhi = sum(w)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if days_needed(mid) <= D:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)",
+  "learner": "n, D = map(int, input().split())\nw = list(map(int, input().split()))\n\ndef days_needed(cap):\n    days = 1\n    load = 0\n    for x in w:\n        if load + x > cap:\n            days += 1\n            load = 0\n        load += x\n    return days\n\nlo = 1\nhi = sum(w)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if days_needed(mid) <= D:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 19
+ },
+ "bell_tower": {
+  "title": "Bell Tower",
+  "topic": "number theory identity",
+  "text": "PROBLEM: Bell Tower\nA tower has n bells. Bell i rings at every multiple of t_i seconds. All of them ring together at second 0.\nPrint the next second at which all bells ring together.\nInput: the first line has n. The second line has t_1 ... t_n.\nConstraints: 2 <= n <= 20, 1 <= t_i <= 1000\n\nSample input:\n2\n4 6\nSample output:\n12\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nfrom math import gcd\nn = int(input())\nt = list(map(int, input().split()))\nprod = 1\ng = 0\nfor x in t:\n    prod *= x\n    g = gcd(g, x)\nprint(prod // g)",
+  "learner": "from math import gcd\nn = int(input())\nt = list(map(int, input().split()))\nprod = 1\ng = 0\nfor x in t:\n    prod *= x\n    g = gcd(g, x)\nprint(prod // g)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 19
+ },
+ "bus_rides": {
+  "title": "Bus Rides",
+  "topic": "floating point precision",
+  "text": "PROBLEM: Bus Rides\nA festival has p visitors waiting for a shuttle bus with s seats. The bus leaves full whenever it can.\nPrint how many rides are needed to move everyone.\nInput: one line with p and s.\nConstraints: 1 <= p <= 10^18, 1 <= s <= 10^9\n\nSample input:\n10 4\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport math\np, s = map(int, input().split())\nprint(math.ceil(p / s))",
+  "learner": "import math\np, s = map(int, input().split())\nprint(math.ceil(p / s))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 14
+ },
+ "cargo_drone": {
+  "title": "Cargo Drone",
+  "topic": "knapsack loop direction",
+  "text": "PROBLEM: Cargo Drone\nA drone can lift at most W kilograms on its only flight. There are n boxes, one of each kind.\nBox i weighs w_i kilograms and earns v_i coins if it is delivered.\nPrint the most coins the flight can earn.\nInput: the first line has n and W. Each of the next n lines has w_i and v_i.\nConstraints: 1 <= n <= 100, 1 <= W <= 1000, 1 <= w_i <= 1000, 1 <= v_i <= 10^6\n\nSample input:\n2 5\n3 4\n4 5\nSample output:\n5\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, W = map(int, input().split())\ndp = [0] * (W + 1)\nfor _ in range(n):\n    w, v = map(int, input().split())\n    for j in range(w, W + 1):\n        dp[j] = max(dp[j], dp[j - w] + v)\nprint(dp[W])",
+  "learner": "n, W = map(int, input().split())\ndp = [0] * (W + 1)\nfor _ in range(n):\n    w, v = map(int, input().split())\n    for j in range(w, W + 1):\n        dp[j] = max(dp[j], dp[j - w] + v)\nprint(dp[W])",
+  "step_limit": 0,
+  "tests_the_bug_fails": 25
+ },
+ "carousel_turn": {
+  "title": "Carousel Turn",
+  "topic": "reading constraints",
+  "text": "PROBLEM: Carousel Turn\nA carousel has n horses in a circle, listed from the gate onwards. One click of the motor\nmoves the horse at the gate to the back of the list, and everyone else one place forward.\nPrint the list after k clicks.\nInput: the first line has n and k. The second line has the n horse numbers.\nConstraints: 1 <= n <= 100000, 0 <= k <= 10^18, 1 <= horse number <= 10^9\n\nSample input:\n4 1\n5 6 7 8\nSample output:\n6 7 8 5\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, k = map(int, input().split())\nh = list(map(int, input().split()))\nh = h[k:] + h[:k]\nprint(*h)",
+  "learner": "n, k = map(int, input().split())\nh = list(map(int, input().split()))\nh = h[k:] + h[:k]\nprint(*h)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 11
+ },
+ "drum_pattern": {
+  "title": "Drum Pattern",
+  "topic": "final segment after a loop",
+  "text": "PROBLEM: Drum Pattern\nA drummer plays n beats. Beat i has loudness b_i. A roll is a block of consecutive beats with the same loudness.\nPrint the length of the longest roll.\nInput: the first line has n. The second line has b_1 ... b_n.\nConstraints: 1 <= n <= 100000, 1 <= b_i <= 1000\n\nSample input:\n6\n3 3 3 1 1 2\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\nb = list(map(int, input().split()))\nbest = 0\nrun = 1\nfor i in range(1, n):\n    if b[i] == b[i - 1]:\n        run += 1\n    else:\n        best = max(best, run)\n        run = 1\nprint(best)",
+  "learner": "n = int(input())\nb = list(map(int, input().split()))\nbest = 0\nrun = 1\nfor i in range(1, n):\n    if b[i] == b[i - 1]:\n        run += 1\n    else:\n        best = max(best, run)\n        run = 1\nprint(best)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 17
+ },
+ "duet_teams": {
+  "title": "Duet Teams",
+  "topic": "modular arithmetic",
+  "text": "PROBLEM: Duet Teams\nA music school has g classes. From each class it picks one unordered pair of students to sing a duet.\nClass i has s_i students. Count the ways to make all g choices together.\nPrint the count modulo 1000000007.\nInput: the first line has g. The second line has s_1 ... s_g.\nConstraints: 1 <= g <= 1000, 2 <= s_i <= 100000\n\nSample input:\n2\n3 4\nSample output:\n18\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nMOD = 1000000007\ng = int(input())\ns = list(map(int, input().split()))\nans = 1\nfor x in s:\n    ans = ans * x % MOD\n    ans = ans * (x - 1) % MOD\n    ans = ans // 2\nprint(ans)",
+  "learner": "MOD = 1000000007\ng = int(input())\ns = list(map(int, input().split()))\nans = 1\nfor x in s:\n    ans = ans * x % MOD\n    ans = ans * (x - 1) % MOD\n    ans = ans // 2\nprint(ans)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 22
+ },
+ "garden_beds": {
+  "title": "Garden Beds",
+  "topic": "complexity",
+  "text": "PROBLEM: Garden Beds\nA gardener has n square tiles of one unit each. She wants to lay a rectangular bed of a rows and b columns,\nwith a and b at least 1, using at most n tiles. A bed of 2 by 3 differs from one of 3 by 2.\nPrint the number of different pairs (a, b) she can choose.\nInput: one line with n.\nConstraints: 1 <= n <= 10^9. The judge stops a program after 1000000 executed lines of code, counting each pass of a loop again\n\nSample input:\n4\nSample output:\n8\n\nSUBMISSION (Python), judged \"Time Limit Exceeded\":\nn = int(input())\ncount = 0\nfor a in range(1, n + 1):\n    count += n // a\nprint(count)",
+  "learner": "n = int(input())\ncount = 0\nfor a in range(1, n + 1):\n    count += n // a\nprint(count)",
+  "step_limit": 1000000,
+  "tests_the_bug_fails": 1
+ },
+ "guild_merges": {
+  "title": "Guild Merges",
+  "topic": "disjoint sets",
+  "text": "PROBLEM: Guild Merges\nThere are n one-person guilds. Then m treaties are signed, each between two people x and y.\nA treaty joins the whole guild of x with the whole guild of y. If they already share a guild, nothing changes.\nPrint how many guilds are left at the end.\nInput: the first line has n and m. Each of the next m lines has x and y.\nConstraints: 2 <= n <= 1000, 0 <= m <= 1000, 1 <= x, y <= n, x != y\n\nSample input:\n4 2\n1 2\n3 4\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, m = map(int, input().split())\nparent = list(range(n + 1))\n\ndef find(x):\n    while parent[x] != x:\n        x = parent[x]\n    return x\n\nfor _ in range(m):\n    x, y = map(int, input().split())\n    parent[x] = find(y)\n\ngroups = 0\nfor i in range(1, n + 1):\n    if parent[i] == i:\n        groups += 1\nprint(groups)",
+  "learner": "n, m = map(int, input().split())\nparent = list(range(n + 1))\n\ndef find(x):\n    while parent[x] != x:\n        x = parent[x]\n    return x\n\nfor _ in range(m):\n    x, y = map(int, input().split())\n    parent[x] = find(y)\n\ngroups = 0\nfor i in range(1, n + 1):\n    if parent[i] == i:\n        groups += 1\nprint(groups)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 10
+ },
+ "lamp_inspection": {
+  "title": "Lamp Inspection",
+  "topic": "off by one",
+  "text": "PROBLEM: Lamp Inspection\nLamps stand along a canal at metre K, 2K, 3K and so on, without end.\nAn inspector walks from metre L to metre R and checks every lamp on the way, both ends included.\nPrint how many lamps she checks.\nInput: one line with L, R and K.\nConstraints: 1 <= L <= R <= 10^18, 1 <= K <= 10^18\n\nSample input:\n3 10 4\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nL, R, K = map(int, input().split())\nprint(R // K - L // K)",
+  "learner": "L, R, K = map(int, input().split())\nprint(R // K - L // K)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 10
+ },
+ "ledger_runs": {
+  "title": "Ledger Runs",
+  "topic": "prefix sums",
+  "text": "PROBLEM: Ledger Runs\nA shop writes one signed amount in its ledger every day: income above zero, a loss below it.\nAn auditor asks how many blocks of one or more consecutive days add up to exactly K.\nTwo blocks are different if they start or end on different days.\nInput: the first line has n and K. The second line has the n amounts.\nConstraints: 1 <= n <= 100000, -10^9 <= K <= 10^9, each amount is between -10000 and 10000\n\nSample input:\n4 5\n1 2 3 1\nSample output:\n1\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, K = map(int, input().split())\na = list(map(int, input().split()))\nseen = {}\ns = 0\nans = 0\nfor x in a:\n    s += x\n    ans += seen.get(s - K, 0)\n    seen[s] = seen.get(s, 0) + 1\nprint(ans)",
+  "learner": "n, K = map(int, input().split())\na = list(map(int, input().split()))\nseen = {}\ns = 0\nans = 0\nfor x in a:\n    s += x\n    ans += seen.get(s - K, 0)\n    seen[s] = seen.get(s, 0) + 1\nprint(ans)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 11
+ },
+ "lost_tickets": {
+  "title": "Lost Tickets",
+  "topic": "changing a list while looping over it",
+  "text": "PROBLEM: Lost Tickets\nA box office has n tickets in a row, each with a zone number. Zone z was cancelled,\nso every ticket for zone z must go. The others stay in the same order.\nPrint how many tickets stay, and then their zone numbers in order.\nInput: the first line has n and z. The second line has the n zone numbers.\nConstraints: 1 <= n <= 1000, 1 <= z <= 1000, 1 <= zone number <= 1000\n\nSample input:\n4 2\n2 5 2 7\nSample output:\n2 5 7\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, z = map(int, input().split())\na = list(map(int, input().split()))\nfor x in a:\n    if x == z:\n        a.remove(x)\nprint(len(a), *a)",
+  "learner": "n, z = map(int, input().split())\na = list(map(int, input().split()))\nfor x in a:\n    if x == z:\n        a.remove(x)\nprint(len(a), *a)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 8
+ },
+ "no_neighbours": {
+  "title": "No Neighbours",
+  "topic": "DP state and initialisation",
+  "text": "PROBLEM: No Neighbours\nA festival street has n plots in a row. Plot i brings a profit of p_i coins, which may be below zero.\nThe council must open at least one stall, and two stalls may not stand on adjacent plots.\nPrint the largest total profit it can get.\nInput: the first line has n. The second line has p_1 ... p_n.\nConstraints: 1 <= n <= 100000, -10000 <= p_i <= 10000\n\nSample input:\n4\n3 5 4 -1\nSample output:\n7\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\np = list(map(int, input().split()))\ntake = 0\nskip = 0\nfor x in p:\n    new_take = skip + x\n    new_skip = max(skip, take)\n    take = new_take\n    skip = new_skip\nprint(max(take, skip))",
+  "learner": "n = int(input())\np = list(map(int, input().split()))\ntake = 0\nskip = 0\nfor x in p:\n    new_take = skip + x\n    new_skip = max(skip, take)\n    take = new_take\n    skip = new_skip\nprint(max(take, skip))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 19
+ },
+ "parcel_stack": {
+  "title": "Parcel Stack",
+  "topic": "stack order",
+  "text": "PROBLEM: Parcel Stack\nA courier logs n events. A positive number t means \"a parcel of type t was put on top of the pile\".\nA negative number -t means \"a parcel of type t was taken from the top of the pile\".\nThe pile is empty at first. The log is honest if every taken parcel really was on top at that moment\nand the pile is empty at the end. Print YES if the log is honest and NO if it is not.\nInput: the first line has n. The second line has the n events.\nConstraints: 1 <= n <= 100000, each event is a non-zero integer between -10^9 and 10^9\n\nSample input:\n4\n1 2 -2 -1\nSample output:\nYES\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\na = list(map(int, input().split()))\ncnt = {}\nok = True\nfor x in a:\n    if x > 0:\n        cnt[x] = cnt.get(x, 0) + 1\n    else:\n        cnt[-x] = cnt.get(-x, 0) - 1\n        if cnt[-x] < 0:\n            ok = False\nfor v in cnt.values():\n    if v != 0:\n        ok = False\nprint(\"YES\" if ok else \"NO\")",
+  "learner": "n = int(input())\na = list(map(int, input().split()))\ncnt = {}\nok = True\nfor x in a:\n    if x > 0:\n        cnt[x] = cnt.get(x, 0) + 1\n    else:\n        cnt[-x] = cnt.get(-x, 0) - 1\n        if cnt[-x] < 0:\n            ok = False\nfor v in cnt.values():\n    if v != 0:\n        ok = False\nprint(\"YES\" if ok else \"NO\")",
+  "step_limit": 0,
+  "tests_the_bug_fails": 5
+ },
+ "recipe_steps": {
+  "title": "Recipe Steps",
+  "topic": "cycle detection in a directed graph",
+  "text": "PROBLEM: Recipe Steps\nA cookbook has n steps and m rules. A rule \"a b\" says that step a must come before step b.\nPrint YES if all steps can be put in an order that respects every rule, or NO if that is impossible.\nInput: the first line has n and m. Each of the next m lines has a and b.\nConstraints: 2 <= n <= 300, 0 <= m <= 1000, 1 <= a, b <= n, a != b, no rule is given twice\n\nSample input:\n3 2\n1 2\n2 3\nSample output:\nYES\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nsys.setrecursionlimit(5000)\nn, m = map(int, input().split())\ng = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    a, b = map(int, input().split())\n    g[a].append(b)\nseen = [False] * (n + 1)\nbad = False\n\ndef dfs(u):\n    global bad\n    seen[u] = True\n    for v in g[u]:\n        if seen[v]:\n            bad = True\n        else:\n            dfs(v)\n\nfor i in range(1, n + 1):\n    if not seen[i]:\n        dfs(i)\nprint(\"NO\" if bad else \"YES\")",
+  "learner": "import sys\nsys.setrecursionlimit(5000)\nn, m = map(int, input().split())\ng = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    a, b = map(int, input().split())\n    g[a].append(b)\nseen = [False] * (n + 1)\nbad = False\n\ndef dfs(u):\n    global bad\n    seen[u] = True\n    for v in g[u]:\n        if seen[v]:\n            bad = True\n        else:\n            dfs(v)\n\nfor i in range(1, n + 1):\n    if not seen[i]:\n        dfs(i)\nprint(\"NO\" if bad else \"YES\")",
+  "step_limit": 0,
+  "tests_the_bug_fails": 18
+ },
+ "rising_notes": {
+  "title": "Rising Notes",
+  "topic": "strict versus non-strict comparison",
+  "text": "PROBLEM: Rising Notes\nA singer has a tune of n notes with pitches p_1 ... p_n. She may leave out any notes but keeps the order of the rest.\nEach note she sings must be strictly higher than the one she sang before it.\nPrint the largest number of notes she can sing.\nInput: the first line has n. The second line has the pitches.\nConstraints: 1 <= n <= 100000, 1 <= p_i <= 10^9\n\nSample input:\n5\n4 1 3 2 5\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nfrom bisect import bisect_right\nn = int(input())\np = list(map(int, input().split()))\ntails = []\nfor x in p:\n    i = bisect_right(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails))",
+  "learner": "from bisect import bisect_right\nn = int(input())\np = list(map(int, input().split()))\ntails = []\nfor x in p:\n    i = bisect_right(tails, x)\n    if i == len(tails):\n        tails.append(x)\n    else:\n        tails[i] = x\nprint(len(tails))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 8
+ },
+ "seat_map": {
+  "title": "Seat Map",
+  "topic": "shared references in a grid",
+  "text": "PROBLEM: Seat Map\nA theatre has r rows with c seats each. An usher receives q bookings, each naming a row and a seat.\nThe same seat may be booked more than once, which has no extra effect.\nPrint how many seats are booked at the end.\nInput: the first line has r, c and q. Each of the next q lines has a row number and a seat number.\nConstraints: 1 <= r, c <= 500, 1 <= q <= 1000, 1 <= row <= r, 1 <= seat <= c\n\nSample input:\n1 4 3\n1 2\n1 4\n1 2\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nr, c, q = map(int, input().split())\ngrid = [[0] * c] * r\nfor _ in range(q):\n    x, y = map(int, input().split())\n    grid[x - 1][y - 1] = 1\ntotal = 0\nfor row in grid:\n    total += sum(row)\nprint(total)",
+  "learner": "r, c, q = map(int, input().split())\ngrid = [[0] * c] * r\nfor _ in range(q):\n    x, y = map(int, input().split())\n    grid[x - 1][y - 1] = 1\ntotal = 0\nfor row in grid:\n    total += sum(row)\nprint(total)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 22
+ },
+ "shared_rank": {
+  "title": "Shared Rank",
+  "topic": "tie handling",
+  "text": "PROBLEM: Shared Rank\nIn a cooking contest, a cook's rank is 1 plus the number of cooks with a strictly higher score.\nGiven all the scores, print the rank of cook number q. Cooks are numbered from 1 in input order.\nInput: the first line has n and q. The second line has the n scores.\nConstraints: 1 <= n <= 100000, 1 <= q <= n, 0 <= score <= 10^9\n\nSample input:\n3 1\n7 9 4\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, q = map(int, input().split())\ns = list(map(int, input().split()))\norder = sorted(range(1, n + 1), key=lambda i: -s[i - 1])\nprint(order.index(q) + 1)",
+  "learner": "n, q = map(int, input().split())\ns = list(map(int, input().split()))\norder = sorted(range(1, n + 1), key=lambda i: -s[i - 1])\nprint(order.index(q) + 1)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 9
+ },
+ "shortest_climb": {
+  "title": "Shortest Climb",
+  "topic": "two pointers",
+  "text": "PROBLEM: Shortest Climb\nA mountain path is split into n stretches. Stretch i climbs a_i metres.\nMira wants a training section made of consecutive stretches that climbs at least T metres in total.\nPrint the smallest number of stretches such a section can have, or 0 if no section is steep enough.\nInput: the first line has n and T. The second line has a_1 ... a_n.\nConstraints: 1 <= n <= 100000, 1 <= T <= 10^9, 1 <= a_i <= 10000\n\nSample input:\n4 5\n2 3 1 2\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, T = map(int, input().split())\na = list(map(int, input().split()))\nleft = 0\ntotal = 0\nbest = n + 1\nfor right in range(n):\n    total += a[right]\n    if total >= T:\n        best = min(best, right - left + 1)\n        total -= a[left]\n        left += 1\nprint(best if best <= n else 0)",
+  "learner": "n, T = map(int, input().split())\na = list(map(int, input().split()))\nleft = 0\ntotal = 0\nbest = n + 1\nfor right in range(n):\n    total += a[right]\n    if total >= T:\n        best = min(best, right - left + 1)\n        total -= a[left]\n        left += 1\nprint(best if best <= n else 0)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 10
+ },
+ "spice_stall": {
+  "title": "Spice Stall",
+  "topic": "state kept between test cases",
+  "text": "PROBLEM: Spice Stall\nA stall is open for t days. On each day it sells n bags, and every bag has a spice number.\nFor each day on its own, print how many different spice numbers were sold on that day.\nInput: the first line has t. Then each day has two lines: first n, then the n spice numbers.\nConstraints: 1 <= t <= 100, 1 <= n <= 1000 on each day, 1 <= spice number <= 10^9\n\nSample input:\n2\n2\n4 7\n4\n9 4 7 4\nSample output:\n2 3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nt = int(input())\nkinds = set()\nfor _ in range(t):\n    n = int(input())\n    for x in input().split():\n        kinds.add(int(x))\n    print(len(kinds))",
+  "learner": "t = int(input())\nkinds = set()\nfor _ in range(t):\n    n = int(input())\n    for x in input().split():\n        kinds.add(int(x))\n    print(len(kinds))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 30
+ },
+ "stage_bookings": {
+  "title": "Stage Bookings",
+  "topic": "sorting key",
+  "text": "PROBLEM: Stage Bookings\nA village hall has one stage and n requests to use it. Request i wants the stage from minute s_i to minute e_i.\nTwo accepted requests may touch, so one can begin at the minute another ends, but they may not overlap.\nPrint the largest number of requests the hall can accept.\nInput: the first line has n. Each of the next n lines has s_i and e_i.\nConstraints: 1 <= n <= 1000, 0 <= s_i < e_i <= 10^9\n\nSample input:\n3\n1 3\n2 5\n3 6\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\nreq = []\nfor _ in range(n):\n    s, e = map(int, input().split())\n    req.append((s, e))\nreq.sort()\nlast = 0\ntaken = 0\nfor s, e in req:\n    if s >= last:\n        taken += 1\n        last = e\nprint(taken)",
+  "learner": "n = int(input())\nreq = []\nfor _ in range(n):\n    s, e = map(int, input().split())\n    req.append((s, e))\nreq.sort()\nlast = 0\ntaken = 0\nfor s, e in req:\n    if s >= last:\n        taken += 1\n        last = e\nprint(taken)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 3
+ },
+ "stamp_booth": {
+  "title": "Stamp Booth",
+  "topic": "greedy counterexample",
+  "text": "PROBLEM: Stamp Booth\nA post booth sells k kinds of stamp with different face values, and has as many of each as you like.\nOne kind is always worth 1. A parcel needs stamps worth exactly P in total.\nPrint the fewest stamps that can do it.\nInput: the first line has k and P. The second line has the k face values.\nConstraints: 1 <= k <= 20, 1 <= P <= 10000, 1 <= value <= 10000, values are distinct and include 1\n\nSample input:\n3 11\n1 5 10\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nk, P = map(int, input().split())\nv = list(map(int, input().split()))\nv.sort(reverse=True)\ncount = 0\nfor x in v:\n    count += P // x\n    P %= x\nprint(count)",
+  "learner": "k, P = map(int, input().split())\nv = list(map(int, input().split()))\nv.sort(reverse=True)\ncount = 0\nfor x in v:\n    count += P // x\n    P %= x\nprint(count)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 2
+ },
+ "tunnel_hops": {
+  "title": "Tunnel Hops",
+  "topic": "graph BFS and visited marks",
+  "text": "PROBLEM: Tunnel Hops\nA mine has n rooms joined by m two-way tunnels. A cart starts in room 1 and must reach room n.\nPrint the fewest tunnels it has to use, or -1 if it cannot get there.\nInput: the first line has n and m. Each of the next m lines has two rooms u and v joined by a tunnel.\nConstraints: 2 <= n <= 100000, 0 <= m <= 100000, 1 <= u, v <= n, u != v, no two tunnels join the same pair of rooms\n\nSample input:\n4 3\n1 2\n2 3\n3 4\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nfrom collections import deque\nn, m = map(int, input().split())\ng = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    u, v = map(int, input().split())\n    g[u].append(v)\n    g[v].append(u)\ndist = [-1] * (n + 1)\ndone = [False] * (n + 1)\ndist[1] = 0\nq = deque([1])\nwhile q:\n    u = q.popleft()\n    if done[u]:\n        continue\n    done[u] = True\n    for v in g[u]:\n        if not done[v]:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist[n])",
+  "learner": "from collections import deque\nn, m = map(int, input().split())\ng = [[] for _ in range(n + 1)]\nfor _ in range(m):\n    u, v = map(int, input().split())\n    g[u].append(v)\n    g[v].append(u)\ndist = [-1] * (n + 1)\ndone = [False] * (n + 1)\ndist[1] = 0\nq = deque([1])\nwhile q:\n    u = q.popleft()\n    if done[u]:\n        continue\n    done[u] = True\n    for v in g[u]:\n        if not done[v]:\n            dist[v] = dist[u] + 1\n            q.append(v)\nprint(dist[n])",
+  "step_limit": 0,
+  "tests_the_bug_fails": 13
+ },
+ "vine_length": {
+  "title": "Vine Length",
+  "topic": "longest path in a tree",
+  "text": "PROBLEM: Vine Length\nA vine has n knots joined by n - 1 stems, so that there is exactly one way to walk between any two knots.\nPrint the largest number of stems on a walk between two knots that uses no stem twice.\nInput: the first line has n. Each of the next n - 1 lines has two knots joined by a stem.\nConstraints: 2 <= n <= 300, the knots are numbered from 1 to n, the stems connect all knots\n\nSample input:\n4\n1 2\n1 3\n3 4\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nsys.setrecursionlimit(5000)\nn = int(input())\ng = [[] for _ in range(n + 1)]\nfor _ in range(n - 1):\n    a, b = map(int, input().split())\n    g[a].append(b)\n    g[b].append(a)\n\ndef depth(u, p):\n    best = 0\n    for v in g[u]:\n        if v != p:\n            best = max(best, 1 + depth(v, u))\n    return best\n\narms = sorted((1 + depth(v, 1) for v in g[1]), reverse=True)\nprint(sum(arms[:2]))",
+  "learner": "import sys\nsys.setrecursionlimit(5000)\nn = int(input())\ng = [[] for _ in range(n + 1)]\nfor _ in range(n - 1):\n    a, b = map(int, input().split())\n    g[a].append(b)\n    g[b].append(a)\n\ndef depth(u, p):\n    best = 0\n    for v in g[u]:\n        if v != p:\n            best = max(best, 1 + depth(v, u))\n    return best\n\narms = sorted((1 + depth(v, 1) for v in g[1]), reverse=True)\nprint(sum(arms[:2]))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 3
+ }
+}

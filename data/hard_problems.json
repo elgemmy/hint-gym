@@ -1,0 +1,194 @@
+{
+ "projector_rooms": {
+  "title": "Projector Rooms",
+  "topic": "hard",
+  "text": "PROBLEM: Projector Rooms\nA school has K identical rooms and N film requests. Request i wants a room from time a_i to time b_i.\nA room shows one film at a time. A film may start at the moment another one in the same room ends.\nPrint the largest number of requests that can be accepted.\nInput: N and K, then N lines with a_i and b_i.\nConstraints: 1 <= N <= 100000, 1 <= K <= N, 0 <= a_i < b_i <= 10^9\n\nSample input:\n3 1\n0 5\n5 6\n1 7\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys, heapq\ndef main():\n    d = list(map(int, sys.stdin.read().split())); n, k = d[0], d[1]\n    films = sorted((d[i + 1], d[i]) for i in range(2, 2 + 2 * n, 2))\n    free = [0] * k\n    count = 0\n    for end, start in films:\n        if free[0] <= start:\n            heapq.heapreplace(free, end)\n            count += 1\n    print(count)\nmain()",
+  "learner": "import sys, heapq\ndef main():\n    d = list(map(int, sys.stdin.read().split())); n, k = d[0], d[1]\n    films = sorted((d[i + 1], d[i]) for i in range(2, 2 + 2 * n, 2))\n    free = [0] * k\n    count = 0\n    for end, start in films:\n        if free[0] <= start:\n            heapq.heapreplace(free, end)\n            count += 1\n    print(count)\nmain()",
+  "step_limit": 0,
+  "tests_the_bug_fails": 23
+ },
+ "market_stalls": {
+  "title": "Market Stalls on a Ring",
+  "topic": "hard",
+  "text": "PROBLEM: Market Stalls on a Ring\nN plots form a ring, so plot N is next to plot 1. Plot i earns p_i.\nRent out exactly K plots so that no two rented plots are next to each other.\nPrint the largest total.\nInput: N and K, then N integers p_i.\nConstraints: 3 <= N <= 100000, 1 <= K <= N/2, 1 <= p_i <= 10^9\n\nSample input:\n4 2\n9 1 2 3\nSample output:\n11\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\ndef main():\n    d = list(map(int, sys.stdin.read().split()))\n    n, k = d[0], d[1]\n    p = d[2:]\n    taken = [False] * n\n    total = 0\n    for i in sorted(range(n), key=lambda i: -p[i]):\n        if k and not taken[i - 1] and not taken[(i + 1) % n]:\n            taken[i] = True\n            total += p[i]\n            k -= 1\n    print(total)\nmain()",
+  "learner": "import sys\ndef main():\n    d = list(map(int, sys.stdin.read().split()))\n    n, k = d[0], d[1]\n    p = d[2:]\n    taken = [False] * n\n    total = 0\n    for i in sorted(range(n), key=lambda i: -p[i]):\n        if k and not taken[i - 1] and not taken[(i + 1) % n]:\n            taken[i] = True\n            total += p[i]\n            k -= 1\n    print(total)\nmain()",
+  "step_limit": 0,
+  "tests_the_bug_fails": 4
+ },
+ "bead_string": {
+  "title": "Bead String",
+  "topic": "hard",
+  "text": "PROBLEM: Bead String\nA string holds N beads with colours c_i. Again and again, take off a block of neighbouring beads of one colour.\nThe beads left over close the gap. A block of m beads pays m * m coins, and you may take off only part of a longer run.\nPrint the largest total when all beads are gone.\nInput: N, then N integers c_i.\nConstraints: 1 <= N <= 60, 1 <= c_i <= 60\n\nSample input:\n3\n1 1 2\nSample output:\n5\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\nc = list(map(int, input().split()))\nbest = [[0] * (n + 1) for _ in range(n + 1)]\nfor size in range(1, n + 1):\n    for l in range(n - size + 1):\n        r = l + size\n        if len(set(c[l:r])) == 1:\n            best[l][r] = size * size\n        for m in range(l + 1, r):\n            best[l][r] = max(best[l][r], best[l][m] + best[m][r])\nprint(best[0][n])",
+  "learner": "n = int(input())\nc = list(map(int, input().split()))\nbest = [[0] * (n + 1) for _ in range(n + 1)]\nfor size in range(1, n + 1):\n    for l in range(n - size + 1):\n        r = l + size\n        if len(set(c[l:r])) == 1:\n            best[l][r] = size * size\n        for m in range(l + 1, r):\n            best[l][r] = max(best[l][r], best[l][m] + best[m][r])\nprint(best[0][n])",
+  "step_limit": 0,
+  "tests_the_bug_fails": 104
+ },
+ "lantern_cave": {
+  "title": "Lantern Cave",
+  "topic": "hard",
+  "text": "PROBLEM: Lantern Cave\nA cave is a grid of H rows and W columns. '#' is rock, '.' is floor and 'L' is floor with an oil barrel.\nYou start in the top left cell with a lantern that burns for F steps. Each step goes to a side-neighbouring cell that is not rock\nand uses one unit of oil. Entering an 'L' cell fills the lantern back to F, even if the last unit was just used. Barrels never run out.\nWithout oil you cannot take another step.\nPrint the least number of steps to reach the bottom right cell, or -1.\nInput: H, W and F, then H lines. The first and the last cell are '.'.\nConstraints: 2 <= H, W <= 60, 1 <= F <= 60\n\nSample input:\n2 2 2\n..\n..\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nfrom collections import deque\nd = sys.stdin.read().split()\nh, w, f = map(int, d[:3])\ng = d[3:]\nseen = [[False] * w for _ in range(h)]\nseen[0][0] = True\nq = deque([(0, 0, f, 0)])\nans = -1\nwhile q:\n    r, c, oil, steps = q.popleft()\n    if (r, c) == (h - 1, w - 1):\n        ans = steps\n        break\n    if oil == 0:\n        continue\n    for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n        if 0 <= y < h and 0 <= x < w and g[y][x] != '#' and not seen[y][x]:\n            seen[y][x] = True\n            q.append((y, x, f if g[y][x] == 'L' else oil - 1, steps + 1))\nprint(ans)",
+  "learner": "import sys\nfrom collections import deque\nd = sys.stdin.read().split()\nh, w, f = map(int, d[:3])\ng = d[3:]\nseen = [[False] * w for _ in range(h)]\nseen[0][0] = True\nq = deque([(0, 0, f, 0)])\nans = -1\nwhile q:\n    r, c, oil, steps = q.popleft()\n    if (r, c) == (h - 1, w - 1):\n        ans = steps\n        break\n    if oil == 0:\n        continue\n    for y, x in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n        if 0 <= y < h and 0 <= x < w and g[y][x] != '#' and not seen[y][x]:\n            seen[y][x] = True\n            q.append((y, x, f if g[y][x] == 'L' else oil - 1, steps + 1))\nprint(ans)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 5
+ },
+ "two_couriers": {
+  "title": "Two Couriers",
+  "topic": "hard",
+  "text": "PROBLEM: Two Couriers\nTwo couriers start at position 0 on a line. N calls arrive in order, call i at position x_i.\nEach call must be answered, in order, by one courier, who walks from wherever they are to x_i. The other one stays still.\nPrint the least total walking distance.\nInput: N, then N integers x_i.\nConstraints: 1 <= N <= 2000, -10^9 <= x_i <= 10^9\n\nSample input:\n2\n5 -3\nSample output:\n8\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\nx = list(map(int, input().split()))\na = b = 0\ntotal = 0\nfor call in x:\n    if abs(call - a) <= abs(call - b):\n        total += abs(call - a)\n        a = call\n    else:\n        total += abs(call - b)\n        b = call\nprint(total)",
+  "learner": "n = int(input())\nx = list(map(int, input().split()))\na = b = 0\ntotal = 0\nfor call in x:\n    if abs(call - a) <= abs(call - b):\n        total += abs(call - a)\n        a = call\n    else:\n        total += abs(call - b)\n        b = call\nprint(total)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 21
+ },
+ "fair_split": {
+  "title": "Fair Split",
+  "topic": "hard",
+  "text": "PROBLEM: Fair Split\nCut a row of N crates into exactly K non-empty groups of neighbouring crates. Crate i weighs w_i, and weights may be negative (balloons).\nThe strain of a cut is the largest group weight. Print the smallest possible strain.\nInput: N and K, then N integers w_i.\nConstraints: 1 <= K <= N <= 200, -10^9 <= w_i <= 10^9\n\nSample input:\n3 2\n1 2 3\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, k = map(int, input().split())\nw = list(map(int, input().split()))\ndef groups(limit):\n    count, load = 1, 0\n    for v in w:\n        if load + v > limit:\n            count += 1\n            load = 0\n        load += v\n    return count\nlo, hi = max(w), sum(abs(v) for v in w)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if groups(mid) <= k:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)",
+  "learner": "n, k = map(int, input().split())\nw = list(map(int, input().split()))\ndef groups(limit):\n    count, load = 1, 0\n    for v in w:\n        if load + v > limit:\n            count += 1\n            load = 0\n        load += v\n    return count\nlo, hi = max(w), sum(abs(v) for v in w)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if groups(mid) <= k:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 73
+ },
+ "tile_swaps": {
+  "title": "Tile Swaps",
+  "topic": "hard",
+  "text": "PROBLEM: Tile Swaps\nA row of N tiles shows digits. In one move you swap two neighbouring tiles, but only if their digits differ by an odd amount.\nYou may make as many moves as you like. Print the lexicographically smallest row, without spaces.\nInput: one string of N digits.\nConstraints: 1 <= N <= 19000\n\nSample input:\n2143\nSample output:\n1234\n\nSUBMISSION (Python), judged \"Wrong Answer\":\ns = list(input().strip())\nchanged = True\nwhile changed:\n    changed = False\n    for i in range(len(s) - 1):\n        if s[i] > s[i + 1] and (int(s[i]) - int(s[i + 1])) % 2:\n            s[i], s[i + 1] = s[i + 1], s[i]\n            changed = True\nprint(\"\".join(s))",
+  "learner": "s = list(input().strip())\nchanged = True\nwhile changed:\n    changed = False\n    for i in range(len(s) - 1):\n        if s[i] > s[i + 1] and (int(s[i]) - int(s[i + 1])) % 2:\n            s[i], s[i + 1] = s[i + 1], s[i]\n            changed = True\nprint(\"\".join(s))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 25
+ },
+ "signal_masts": {
+  "title": "Signal Masts",
+  "topic": "hard",
+  "text": "PROBLEM: Signal Masts\nN masts stand in a row with heights h_i. Two masts i < j see each other if every mast strictly between them is lower than both.\nPrint how many pairs see each other.\nInput: N, then N integers h_i.\nConstraints: 1 <= N <= 200000, 1 <= h_i <= 10^9\n\nSample input:\n3\n2 1 3\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\ndef main():\n    d = list(map(int, sys.stdin.read().split()))\n    stack = []\n    total = 0\n    for v in d[1:]:\n        while stack and stack[-1] <= v:\n            stack.pop()\n            total += 1\n        total += len(stack)\n        stack.append(v)\n    print(total)\nmain()",
+  "learner": "import sys\ndef main():\n    d = list(map(int, sys.stdin.read().split()))\n    stack = []\n    total = 0\n    for v in d[1:]:\n        while stack and stack[-1] <= v:\n            stack.pop()\n            total += 1\n        total += len(stack)\n        stack.append(v)\n    print(total)\nmain()",
+  "step_limit": 0,
+  "tests_the_bug_fails": 61
+ },
+ "grain_piles": {
+  "title": "Grain Piles",
+  "topic": "hard",
+  "text": "PROBLEM: Grain Piles\nN grain piles stand in a row. In one step you merge two neighbouring piles into one, which costs the sum of their weights.\nThe new pile stays at that place in the row. Print the least total cost to end with a single pile.\nInput: N, then N integers w_i.\nConstraints: 1 <= N <= 150, 1 <= w_i <= 10^6\n\nSample input:\n4\n1 2 3 4\nSample output:\n19\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport heapq\nn = int(input())\npiles = list(map(int, input().split()))\nheapq.heapify(piles)\ncost = 0\nwhile len(piles) > 1:\n    a = heapq.heappop(piles)\n    b = heapq.heappop(piles)\n    cost += a + b\n    heapq.heappush(piles, a + b)\nprint(cost)",
+  "learner": "import heapq\nn = int(input())\npiles = list(map(int, input().split()))\nheapq.heapify(piles)\ncost = 0\nwhile len(piles) > 1:\n    a = heapq.heappop(piles)\n    b = heapq.heappop(piles)\n    cost += a + b\n    heapq.heappush(piles, a + b)\nprint(cost)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 75
+ },
+ "stencil_wall": {
+  "title": "Stencil Wall",
+  "topic": "hard",
+  "text": "PROBLEM: Stencil Wall\nA bare wall has N panels in a row. One stroke paints any block of neighbouring panels in one colour, over whatever was there.\nPrint the least number of strokes after which panel i has colour c_i for every i.\nInput: N, then N integers c_i.\nConstraints: 1 <= N <= 100, 1 <= c_i <= 100\n\nSample input:\n3\n1 1 2\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\nc = list(map(int, input().split()))\nstrokes = 1\nfor i in range(1, n):\n    if c[i] != c[i - 1]:\n        strokes += 1\nprint(strokes)",
+  "learner": "n = int(input())\nc = list(map(int, input().split()))\nstrokes = 1\nfor i in range(1, n):\n    if c[i] != c[i - 1]:\n        strokes += 1\nprint(strokes)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 70
+ },
+ "lamp_chain": {
+  "title": "Lamp Chain",
+  "topic": "hard",
+  "text": "PROBLEM: Lamp Chain\nN lamps hang in a row, lamp i with brightness b_i. Take them down one by one. Taking a lamp down pays\n(brightness of the nearest lamp still hanging on its left) * (its own brightness) * (the same on its right).\nWhere no lamp is left on a side, that side counts as 1. Print the largest total pay.\nInput: N, then N integers b_i.\nConstraints: 1 <= N <= 90, 1 <= b_i <= 100\n\nSample input:\n2\n3 5\nSample output:\n20\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\nb = list(map(int, input().split()))\ntotal = 0\nwhile b:\n    i = b.index(min(b))\n    left = b[i - 1] if i > 0 else 1\n    right = b[i + 1] if i + 1 < len(b) else 1\n    total += left * b[i] * right\n    b.pop(i)\nprint(total)",
+  "learner": "n = int(input())\nb = list(map(int, input().split()))\ntotal = 0\nwhile b:\n    i = b.index(min(b))\n    left = b[i - 1] if i > 0 else 1\n    right = b[i + 1] if i + 1 < len(b) else 1\n    total += left * b[i] * right\n    b.pop(i)\nprint(total)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 102
+ },
+ "two_walkers": {
+  "title": "Two Walkers",
+  "topic": "hard",
+  "text": "PROBLEM: Two Walkers\nA garden is a grid of H rows and W columns, and cell (r, c) holds g(r, c) berries. Two walkers both go from the top left\nto the bottom right cell, each moving only right or down. The berries of a cell are picked once, even if both pass it.\nPrint the largest number of berries that they can pick together.\nInput: H and W, then H lines of W integers.\nConstraints: 1 <= H, W <= 35, 0 <= g(r, c) <= 1000\n\nSample input:\n2 2\n1 2\n3 4\nSample output:\n10\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\nh, w = d[:2]\ng = [d[2 + i * w:2 + i * w + w] for i in range(h)]\ndef walk():\n    best = [[0] * w for _ in range(h)]\n    for r in range(h):\n        for c in range(w):\n            up = best[r - 1][c] if r else 0\n            left = best[r][c - 1] if c else 0\n            best[r][c] = g[r][c] + max(up, left)\n    r, c = h - 1, w - 1\n    while True:\n        g[r][c] = 0\n        if r == 0 and c == 0:\n            break\n        if c == 0 or (r > 0 and best[r - 1][c] >= best[r][c - 1]):\n            r -= 1\n        else:\n            c -= 1\n    return best[h - 1][w - 1]\nprint(walk() + walk())",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\nh, w = d[:2]\ng = [d[2 + i * w:2 + i * w + w] for i in range(h)]\ndef walk():\n    best = [[0] * w for _ in range(h)]\n    for r in range(h):\n        for c in range(w):\n            up = best[r - 1][c] if r else 0\n            left = best[r][c - 1] if c else 0\n            best[r][c] = g[r][c] + max(up, left)\n    r, c = h - 1, w - 1\n    while True:\n        g[r][c] = 0\n        if r == 0 and c == 0:\n            break\n        if c == 0 or (r > 0 and best[r - 1][c] >= best[r][c - 1]):\n            r -= 1\n        else:\n            c -= 1\n    return best[h - 1][w - 1]\nprint(walk() + walk())",
+  "step_limit": 0,
+  "tests_the_bug_fails": 23
+ },
+ "badge_codes": {
+  "title": "Badge Codes",
+  "topic": "hard",
+  "text": "PROBLEM: Badge Codes\nYou have N badges with numbers a_i. Choose any set of badges and xor their numbers together. Print the largest possible result.\nInput: N, then N integers a_i.\nConstraints: 1 <= N <= 100000, 1 <= a_i < 2^30\n\nSample input:\n2\n1 2\nSample output:\n3\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\nbest = 0\nfor v in sorted(d[1:], reverse=True):\n    if best ^ v > best:\n        best ^= v\nprint(best)",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\nbest = 0\nfor v in sorted(d[1:], reverse=True):\n    if best ^ v > best:\n        best ^= v\nprint(best)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 63
+ },
+ "trade_windows": {
+  "title": "Trade Windows",
+  "topic": "hard",
+  "text": "PROBLEM: Trade Windows\nA stamp has price p_i on day i. You may make at most K trades. A trade buys the stamp on one day and sells it on a later day.\nYou never hold two stamps, but you may sell and buy again on the same day. Print the largest total profit.\nInput: N and K, then N integers p_i.\nConstraints: 1 <= N <= 2000, 1 <= K <= 100, 1 <= p_i <= 10^9\n\nSample input:\n3 1\n1 5 2\nSample output:\n4\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, k = map(int, input().split())\np = list(map(int, input().split()))\nrises = []\nstart = 0\nfor i in range(1, n + 1):\n    if i == n or p[i] < p[i - 1]:\n        rises.append(p[i - 1] - p[start])\n        start = i\nrises.sort(reverse=True)\nprint(sum(rises[:k]))",
+  "learner": "n, k = map(int, input().split())\np = list(map(int, input().split()))\nrises = []\nstart = 0\nfor i in range(1, n + 1):\n    if i == n or p[i] < p[i - 1]:\n        rises.append(p[i - 1] - p[start])\n        start = i\nrises.sort(reverse=True)\nprint(sum(rises[:k]))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 10
+ },
+ "repair_queue": {
+  "title": "Repair Queue",
+  "topic": "hard",
+  "text": "PROBLEM: Repair Queue\nA workshop has N repairs. Repair i takes d_i hours and counts only if it is finished by hour t_i.\nOne repair is done at a time, without breaks, starting at hour 0. You may refuse repairs.\nPrint the largest number of repairs that can be finished in time.\nInput: N, then N lines with d_i and t_i.\nConstraints: 1 <= N <= 100000, 1 <= d_i, t_i <= 10^9\n\nSample input:\n2\n2 3\n3 5\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\njobs = sorted((d[i + 1], d[i]) for i in range(1, len(d), 2))\ntime = 0\ndone = 0\nfor end, need in jobs:\n    if time + need <= end:\n        time += need\n        done += 1\nprint(done)",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\njobs = sorted((d[i + 1], d[i]) for i in range(1, len(d), 2))\ntime = 0\ndone = 0\nfor end, need in jobs:\n    if time + need <= end:\n        time += need\n        done += 1\nprint(done)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 4
+ },
+ "calm_stretch": {
+  "title": "Calm Stretch",
+  "topic": "hard",
+  "text": "PROBLEM: Calm Stretch\nA log holds N readings a_i, which may be negative. Print the length of the longest block of neighbouring readings whose sum is\nat most K, or 0 if there is none.\nInput: N and K, then N integers a_i.\nConstraints: 1 <= N <= 200000, -10^9 <= K, a_i <= 10^9\n\nSample input:\n3 3\n1 2 3\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\nn, k = d[0], d[1]\na = d[2:]\nleft = 0\ntotal = 0\nbest = 0\nfor right in range(n):\n    total += a[right]\n    while left <= right and total > k:\n        total -= a[left]\n        left += 1\n    best = max(best, right - left + 1)\nprint(best)",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, k = d[0], d[1]\na = d[2:]\nleft = 0\ntotal = 0\nbest = 0\nfor right in range(n):\n    total += a[right]\n    while left <= right and total > k:\n        total -= a[left]\n        left += 1\n    best = max(best, right - left + 1)\nprint(best)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 42
+ },
+ "free_ticket": {
+  "title": "Free Ticket",
+  "topic": "hard",
+  "text": "PROBLEM: Free Ticket\nN towns are joined by M two-way roads, road i with toll w_i. You drive from town 1 to town N and own one ticket that makes a\nsingle use of one road free. Print the least total toll. A route always exists.\nInput: N and M, then M lines with a, b and w.\nConstraints: 2 <= N <= 20000, 1 <= M <= 60000, 1 <= w_i <= 10^9\n\nSample input:\n3 2\n1 2 4\n2 3 6\nSample output:\n4\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\ng = [[] for _ in range(n + 1)]\nfor i in range(2, len(d), 3):\n    a, b, w = d[i:i + 3]\n    g[a].append((b, w))\n    g[b].append((a, w))\ndist = [10**18] * (n + 1)\nbiggest = [0] * (n + 1)\ndist[1] = 0\nheap = [(0, 1)]\nwhile heap:\n    c, v = heapq.heappop(heap)\n    if c > dist[v]:\n        continue\n    for x, w in g[v]:\n        if c + w < dist[x]:\n            dist[x] = c + w\n            biggest[x] = max(biggest[v], w)\n            heapq.heappush(heap, (dist[x], x))\nprint(dist[n] - biggest[n])",
+  "learner": "import sys, heapq\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\ng = [[] for _ in range(n + 1)]\nfor i in range(2, len(d), 3):\n    a, b, w = d[i:i + 3]\n    g[a].append((b, w))\n    g[b].append((a, w))\ndist = [10**18] * (n + 1)\nbiggest = [0] * (n + 1)\ndist[1] = 0\nheap = [(0, 1)]\nwhile heap:\n    c, v = heapq.heappop(heap)\n    if c > dist[v]:\n        continue\n    for x, w in g[v]:\n        if c + w < dist[x]:\n            dist[x] = c + w\n            biggest[x] = max(biggest[v], w)\n            heapq.heappush(heap, (dist[x], x))\nprint(dist[n] - biggest[n])",
+  "step_limit": 0,
+  "tests_the_bug_fails": 13
+ },
+ "festival_shade": {
+  "title": "Festival Shade",
+  "topic": "hard",
+  "text": "PROBLEM: Festival Shade\nA street is M metres long. Tent i shades metres l_i to r_i (both included) and costs c_i. Tents may overlap.\nPrint the least total cost to shade every metre from 1 to M, or -1 if that is impossible.\nInput: N and M, then N lines with l_i, r_i and c_i.\nConstraints: 1 <= N, M <= 100000, 1 <= l_i <= r_i <= M, 1 <= c_i <= 10^6\n\nSample input:\n2 4\n1 2 3\n3 4 5\nSample output:\n8\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\ntents = [tuple(d[i:i + 3]) for i in range(2, len(d), 3)]\ncovered = 0\ntotal = 0\nwhile covered < m:\n    best = None\n    for l, r, c in tents:\n        if l <= covered + 1 and r > covered:\n            rate = c / (r - covered)\n            if best is None or rate < best[0]:\n                best = (rate, r, c)\n    if best is None:\n        total = -1\n        break\n    covered = best[1]\n    total += best[2]\nprint(total)",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, m = d[0], d[1]\ntents = [tuple(d[i:i + 3]) for i in range(2, len(d), 3)]\ncovered = 0\ntotal = 0\nwhile covered < m:\n    best = None\n    for l, r, c in tents:\n        if l <= covered + 1 and r > covered:\n            rate = c / (r - covered)\n            if best is None or rate < best[0]:\n                best = (rate, r, c)\n    if best is None:\n        total = -1\n        break\n    covered = best[1]\n    total += best[2]\nprint(total)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 7
+ },
+ "guard_posts": {
+  "title": "Guard Posts",
+  "topic": "hard",
+  "text": "PROBLEM: Guard Posts\nA museum has N halls joined by N - 1 corridors, and every hall can be reached from every other. A guard in hall i costs w_i\nand watches all corridors that touch the hall. Print the least total cost so that every corridor is watched.\nInput: N, then N integers w_i, then N - 1 lines with the two halls of a corridor.\nConstraints: 1 <= N <= 100000, 1 <= w_i <= 10^6\n\nSample input:\n3\n5 1 5\n1 2\n2 3\nSample output:\n1\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nw = [0] + d[1:n + 1]\ng = [[] for _ in range(n + 1)]\nfor i in range(n + 1, len(d), 2):\n    g[d[i]].append(d[i + 1])\n    g[d[i + 1]].append(d[i])\nlevel = [-1] * (n + 1)\nlevel[1] = 0\nqueue = [1]\ncost = [0, 0]\nfor v in queue:\n    cost[level[v] % 2] += w[v]\n    for x in g[v]:\n        if level[x] < 0:\n            level[x] = level[v] + 1\n            queue.append(x)\nprint(min(cost))",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn = d[0]\nw = [0] + d[1:n + 1]\ng = [[] for _ in range(n + 1)]\nfor i in range(n + 1, len(d), 2):\n    g[d[i]].append(d[i + 1])\n    g[d[i + 1]].append(d[i])\nlevel = [-1] * (n + 1)\nlevel[1] = 0\nqueue = [1]\ncost = [0, 0]\nfor v in queue:\n    cost[level[v] % 2] += w[v]\n    for x in g[v]:\n        if level[x] < 0:\n            level[x] = level[v] + 1\n            queue.append(x)\nprint(min(cost))",
+  "step_limit": 0,
+  "tests_the_bug_fails": 46
+ },
+ "torn_brackets": {
+  "title": "Torn Brackets",
+  "topic": "hard",
+  "text": "PROBLEM: Torn Brackets\nA bracket sequence of even length has some torn places, written '?'. Restoring the j-th torn place as '(' costs a_j and as ')'\ncosts b_j. Print the least total cost to get a correct bracket sequence, or -1 if that is impossible.\nInput: the string, then one line with a_j and b_j for each '?', from left to right.\nConstraints: 2 <= length <= 50000, 1 <= a_j, b_j <= 10^6\n\nSample input:\n??\n1 2\n2 1\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = sys.stdin.read().split()\ns = d[0]\nk = 1\ntorn = []\nbalance = 0\ncost = 0\nfor c in s:\n    if c == '(':\n        balance += 1\n    else:\n        balance -= 1\n        if c == '?':\n            a, b = int(d[k]), int(d[k + 1])\n            k += 2\n            cost += b\n            torn.append(a - b)\n        if balance < 0:\n            if not torn:\n                break\n            cost += torn.pop()\n            balance += 2\nprint(cost if balance == 0 else -1)",
+  "learner": "import sys\nd = sys.stdin.read().split()\ns = d[0]\nk = 1\ntorn = []\nbalance = 0\ncost = 0\nfor c in s:\n    if c == '(':\n        balance += 1\n    else:\n        balance -= 1\n        if c == '?':\n            a, b = int(d[k]), int(d[k + 1])\n            k += 2\n            cost += b\n            torn.append(a - b)\n        if balance < 0:\n            if not torn:\n                break\n            cost += torn.pop()\n            balance += 2\nprint(cost if balance == 0 else -1)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 47
+ },
+ "road_fuel": {
+  "title": "Road Fuel",
+  "topic": "hard",
+  "text": "PROBLEM: Road Fuel\nA road starts at kilometre 0 and ends at kilometre D. Station i is at kilometre x_i and sells fuel at p_i per litre.\nThe car burns one litre per kilometre, its tank holds at most C litres and it starts empty at the first station.\nPrint the least cost to reach kilometre D, or -1 if that is impossible.\nInput: N, D and C, then N lines with x_i and p_i, with x_1 = 0 and x_i increasing.\nConstraints: 1 <= N <= 100000, 1 <= C, D <= 10^9, 0 <= x_i < D, 1 <= p_i <= 10^6\n\nSample input:\n2 10 10\n0 5\n5 3\nSample output:\n40\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\nn, D, C = d[:3]\nx = d[3::2] + [D]\np = d[4::2]\ncheapest = p[0]\ncost = 0\nfor i in range(n):\n    gap = x[i + 1] - x[i]\n    if gap > C:\n        cost = -1\n        break\n    cheapest = min(cheapest, p[i])\n    cost += gap * cheapest\nprint(cost)",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\nn, D, C = d[:3]\nx = d[3::2] + [D]\np = d[4::2]\ncheapest = p[0]\ncost = 0\nfor i in range(n):\n    gap = x[i + 1] - x[i]\n    if gap > C:\n        cost = -1\n        break\n    cheapest = min(cheapest, p[i])\n    cost += gap * cheapest\nprint(cost)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 53
+ },
+ "ring_dials": {
+  "title": "Row of Dials",
+  "topic": "hard",
+  "text": "PROBLEM: Row of Dials\nN dials in a row all show 0. In one move you pick a block of neighbouring dials and turn each of them forward by one step.\nAfter 9 a dial shows 0 again. Print the least number of moves after which dial i shows a_i for every i.\nInput: N, then N digits a_i separated by spaces.\nConstraints: 1 <= N <= 100000, 0 <= a_i <= 9\n\nSample input:\n3\n1 2 1\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn = int(input())\na = list(map(int, input().split()))\nmoves = 0\nbefore = 0\nfor v in a:\n    if v > before:\n        moves += v - before\n    before = v\nprint(moves)",
+  "learner": "n = int(input())\na = list(map(int, input().split()))\nmoves = 0\nbefore = 0\nfor v in a:\n    if v > before:\n        moves += v - before\n    before = v\nprint(moves)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 6
+ },
+ "twin_masks": {
+  "title": "Twin Masks",
+  "topic": "hard",
+  "text": "PROBLEM: Twin Masks\nYou have N numbers a_i. Pick two of them, at different positions, so that their bitwise AND is as large as possible.\nPrint that largest value.\nInput: N, then N integers a_i.\nConstraints: 2 <= N <= 100000, 0 <= a_i < 2^30\n\nSample input:\n3\n1 2 3\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nimport sys\nd = list(map(int, sys.stdin.read().split()))\na = sorted(d[1:])\nbest = 0\nfor i in range(1, len(a)):\n    best = max(best, a[i] & a[i - 1])\nprint(best)",
+  "learner": "import sys\nd = list(map(int, sys.stdin.read().split()))\na = sorted(d[1:])\nbest = 0\nfor i in range(1, len(a)):\n    best = max(best, a[i] & a[i - 1])\nprint(best)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 3
+ },
+ "lift_loads": {
+  "title": "Lift Loads",
+  "topic": "hard",
+  "text": "PROBLEM: Lift Loads\nN crates wait for a lift that carries at most C kilograms per trip. Crate i weighs w_i kilograms and any number of crates\nmay go together. Print the least number of trips.\nInput: N and C, then N integers w_i.\nConstraints: 1 <= N <= 16, 1 <= w_i <= C <= 10^9\n\nSample input:\n3 10\n6 5 4\nSample output:\n2\n\nSUBMISSION (Python), judged \"Wrong Answer\":\nn, c = map(int, input().split())\nw = sorted(map(int, input().split()))\nleft, right = 0, n - 1\ntrips = 0\nwhile left <= right:\n    load = w[right]\n    right -= 1\n    while left <= right and load + w[left] <= c:\n        load += w[left]\n        left += 1\n    trips += 1\nprint(trips)",
+  "learner": "n, c = map(int, input().split())\nw = sorted(map(int, input().split()))\nleft, right = 0, n - 1\ntrips = 0\nwhile left <= right:\n    load = w[right]\n    right -= 1\n    while left <= right and load + w[left] <= c:\n        load += w[left]\n        left += 1\n    trips += 1\nprint(trips)",
+  "step_limit": 0,
+  "tests_the_bug_fails": 7
+ }
+}

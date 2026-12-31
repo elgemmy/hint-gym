@@ -1,0 +1,293 @@
+{
+  "source": "GMI GET /v1/models, read 2026-12-24. List prices before any account discount, using the cache-write price where it is higher, so estimates lean high.",
+  "models": {
+    "MiniMaxAI/MiniMax-M2.5": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.2
+    },
+    "MiniMaxAI/MiniMax-M2.7": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.2
+    },
+    "MiniMaxAI/MiniMax-M3": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.2
+    },
+    "MiniMaxAI/MiniMax-M3.1-Flash": {
+      "input_per_million": 0.15,
+      "output_per_million": 0.6
+    },
+    "MiniMaxAI/MiniMax-M4": {
+      "input_per_million": 0.8,
+      "output_per_million": 3.1
+    },
+    "Qwen/Qwen3.5-122B-A10B": {
+      "input_per_million": 0.4,
+      "output_per_million": 3.2
+    },
+    "Qwen/Qwen3.5-27B": {
+      "input_per_million": 0.3,
+      "output_per_million": 2.4
+    },
+    "Qwen/Qwen3.5-35B-A3B": {
+      "input_per_million": 0.25,
+      "output_per_million": 2.0
+    },
+    "Qwen/Qwen3.5-397B-A17B": {
+      "input_per_million": 0.6,
+      "output_per_million": 3.6
+    },
+    "Qwen/Qwen3.6-35B-A3B": {
+      "input_per_million": 0.248,
+      "output_per_million": 1.485
+    },
+    "Qwen/Qwen3.6-Plus": {
+      "input_per_million": 0.5,
+      "output_per_million": 3.0
+    },
+    "Qwen/Qwen3.6-Plus-2026-04-02": {
+      "input_per_million": 0.5,
+      "output_per_million": 3.0
+    },
+    "Qwen/Qwen3.7-Max": {
+      "input_per_million": 3.125,
+      "output_per_million": 7.5
+    },
+    "Qwen/Qwen3.8-27B": {
+      "input_per_million": 0.45,
+      "output_per_million": 3.2
+    },
+    "Qwen/Qwen3.8-Flash": {
+      "input_per_million": 0.2,
+      "output_per_million": 0.47
+    },
+    "Qwen/Qwen3.8-Max": {
+      "input_per_million": 2.5,
+      "output_per_million": 6.0
+    },
+    "Qwen/Qwen3.8-Max-0902": {
+      "input_per_million": 2.063,
+      "output_per_million": 4.951
+    },
+    "Qwen/Qwen4-Max": {
+      "input_per_million": 1.875,
+      "output_per_million": 4.5
+    },
+    "XiaomiMiMo/MiMo-V2.6-Flash": {
+      "input_per_million": 0.14,
+      "output_per_million": 0.28
+    },
+    "XiaomiMiMo/MiMo-V2.6-Pro": {
+      "input_per_million": 0.435,
+      "output_per_million": 0.87
+    },
+    "deepseek-ai/DeepSeek-V3-0324": {
+      "input_per_million": 0.29,
+      "output_per_million": 1.14
+    },
+    "deepseek-ai/DeepSeek-V3.2": {
+      "input_per_million": 0.29,
+      "output_per_million": 0.43
+    },
+    "deepseek-ai/DeepSeek-V4-Flash": {
+      "input_per_million": 0.14,
+      "output_per_million": 0.28
+    },
+    "deepseek-ai/DeepSeek-V4-Flash-0731": {
+      "input_per_million": 0.44,
+      "output_per_million": 1.32
+    },
+    "deepseek-ai/DeepSeek-V4-Pro": {
+      "input_per_million": 1.74,
+      "output_per_million": 3.48
+    },
+    "deepseek-ai/DeepSeek-V4-Pro-0813": {
+      "input_per_million": 1.32,
+      "output_per_million": 3.96
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.2
+    },
+    "deepseek-ai/deepseek-v4-flash-vision-exp": {
+      "input_per_million": 0.44,
+      "output_per_million": 1.32
+    },
+    "deepseek-ai/deepseek-v4.1-flash-1017": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.2
+    },
+    "deepseek-ai/deepseek-v4.1-flash-1214": {
+      "input_per_million": 0.3,
+      "output_per_million": 1.2
+    },
+    "google/gemini-3-flash-preview": {
+      "input_per_million": 0.5,
+      "output_per_million": 3.0
+    },
+    "google/gemini-3.1-flash-lite-preview": {
+      "input_per_million": 0.25,
+      "output_per_million": 1.5
+    },
+    "google/gemini-3.1-pro-preview": {
+      "input_per_million": 2.0,
+      "output_per_million": 12.0
+    },
+    "google/gemini-3.5-flash": {
+      "input_per_million": 1.5,
+      "output_per_million": 9.0
+    },
+    "google/gemini-3.5-flash-lite": {
+      "input_per_million": 0.3,
+      "output_per_million": 2.5
+    },
+    "google/gemini-3.6-flash": {
+      "input_per_million": 1.5,
+      "output_per_million": 7.5
+    },
+    "google/gemini-3.7-flash": {
+      "input_per_million": 0.75,
+      "output_per_million": 3.75
+    },
+    "google/gemini-3.8-flash": {
+      "input_per_million": 0.75,
+      "output_per_million": 3.75
+    },
+    "google/gemini-4-carbon": {
+      "input_per_million": 4.0,
+      "output_per_million": 20.0
+    },
+    "google/gemini-4-hydrogen": {
+      "input_per_million": 1.875,
+      "output_per_million": 7.5
+    },
+    "google/gemini-4-neon": {
+      "input_per_million": 3.0,
+      "output_per_million": 15.0
+    },
+    "google/gemma-4-26b-a4b-it": {
+      "input_per_million": 0.13,
+      "output_per_million": 0.4
+    },
+    "moonshotai/kimi-k3": {
+      "input_per_million": 3.0,
+      "output_per_million": 15.0
+    },
+    "moonshotai/kimi-k3.1-pro": {
+      "input_per_million": 2.0,
+      "output_per_million": 10.0
+    },
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      "input_per_million": 0.8,
+      "output_per_million": 2.6
+    },
+    "openai/gpt-5.5": {
+      "input_per_million": 5.0,
+      "output_per_million": 30.0
+    },
+    "openai/gpt-5.6-luna": {
+      "input_per_million": 1.25,
+      "output_per_million": 6.0
+    },
+    "openai/gpt-5.6-sol": {
+      "input_per_million": 6.25,
+      "output_per_million": 30.0
+    },
+    "openai/gpt-5.6-terra": {
+      "input_per_million": 3.125,
+      "output_per_million": 15.0
+    },
+    "openai/gpt-6-astra": {
+      "input_per_million": 12.5,
+      "output_per_million": 50.0
+    },
+    "openai/gpt-6-luna": {
+      "input_per_million": 0.125,
+      "output_per_million": 0.5
+    },
+    "openai/gpt-6-sol": {
+      "input_per_million": 2.5,
+      "output_per_million": 10.0
+    },
+    "openai/gpt-6.1-sol": {
+      "input_per_million": 2.5,
+      "output_per_million": 10.0
+    },
+    "openai/gpt-6.1-terra": {
+      "input_per_million": 1.25,
+      "output_per_million": 5.0
+    },
+    "openai/gpt-6.2-astra": {
+      "input_per_million": 8.0,
+      "output_per_million": 40.0
+    },
+    "openai/gpt-6.2-sol": {
+      "input_per_million": 2.0,
+      "output_per_million": 10.0
+    },
+    "openai/gpt-6.3-astra": {
+      "input_per_million": 8.0,
+      "output_per_million": 40.0
+    },
+    "stepfun-ai/Step-5": {
+      "input_per_million": 1.0,
+      "output_per_million": 2.7
+    },
+    "tencent/Hy3": {
+      "input_per_million": 0.14,
+      "output_per_million": 0.58
+    },
+    "tencent/hy3-preview": {
+      "input_per_million": 0.18,
+      "output_per_million": 0.6
+    },
+    "tencent/hy4": {
+      "input_per_million": 0.834,
+      "output_per_million": 2.501
+    },
+    "tencent/hy4-flash": {
+      "input_per_million": 0.07,
+      "output_per_million": 0.281
+    },
+    "tencent/hy4-preview": {
+      "input_per_million": 0.834,
+      "output_per_million": 2.501
+    },
+    "xai/grok4.6": {
+      "input_per_million": 2.0,
+      "output_per_million": 6.0
+    },
+    "xai/grok4.7": {
+      "input_per_million": 2.0,
+      "output_per_million": 6.0
+    },
+    "zai-org/GLM-4.7-FP8": {
+      "input_per_million": 0.6,
+      "output_per_million": 2.2
+    },
+    "zai-org/GLM-5-FP8": {
+      "input_per_million": 1.0,
+      "output_per_million": 3.2
+    },
+    "zai-org/GLM-5.1-FP8": {
+      "input_per_million": 1.4,
+      "output_per_million": 4.4
+    },
+    "zai-org/GLM-5.2-FP8": {
+      "input_per_million": 1.4,
+      "output_per_million": 4.4
+    },
+    "zai-org/GLM-5.3": {
+      "input_per_million": 1.4,
+      "output_per_million": 4.4
+    },
+    "zai-org/GLM-5.3-Flash": {
+      "input_per_million": 0.15,
+      "output_per_million": 0.5
+    },
+    "zai-org/GLM-5.4": {
+      "input_per_million": 1.4,
+      "output_per_million": 4.4
+    }
+  }
+}

@@ -1,0 +1,3 @@
+{"xai/grok4.7": {"max_tokens": 8000, "temperature": 0.0},
+ "moonshotai/kimi-k3.1-pro": {"max_tokens": 8000, "temperature": null},
+ "stepfun-ai/Step-5": {"max_tokens": 8000, "temperature": 0.0}}

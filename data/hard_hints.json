@@ -1,0 +1,2642 @@
+{
+ "projector_rooms": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "How might the room your program assigns to the current film affect which requests it can accept later?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When multiple rooms are already free before a film begins, which room should you choose to assign the film to?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When deciding whether a film can be assigned, does checking only the room with the earliest availability tell you whether any room is free?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When more than one room is already free by a request's start time, what distinguishes those entries in `free`, and does always replacing `free[0]` preserve the most useful room for later requests?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice of room when more than one is available. In this example, how does the room chosen for the second film affect whether the long film can start at time 0?",
+    "example": "3 2\n0 1\n2 3\n0 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about your greedy room assignment strategy. When multiple rooms are currently free to take a film, picking the room that became free earliest is not always optimal because it leaves less flexibility for future films that start earlier.",
+    "example": "4 2\n0 1\n0 5\n6 7\n2 8",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy room-assignment invariant: when multiple rooms are free, the choice of which room to use can affect later requests. Look for inputs where a short request is followed by a longer request with an earlier start time.",
+    "example": "4 2\n0 1\n0 2\n3 4\n1 5",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the greedy choice in multi-room interval scheduling: when multiple rooms are available, they are not interchangeable. Always consuming the earliest-free room can destroy a more flexible room and cause a later request with an early start to be rejected, as in this input.",
+    "example": "3 2\n0 5\n6 10\n2 11",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Keep sorting by end time. For each film, choose the room that became free most recently at or before the film's start. This keeps earlier room availability for films that need it. On this input, the heap puts the first two films in different rooms and prints 2. Those films can share a room because one ends exactly when the other starts, leaving the second room for the last film. The correct answer is 3. A Fenwick tree over the compressed end times and 0 can support the room lookup and update in O(log N) per film.",
+    "example": "3 2\n0 1\n1 2\n0 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When multiple rooms are available for a film, you should assign it to the room whose previous film ended as late as possible (closest to the start time), not as early as possible.",
+    "example": "4 2\n0 2\n0 8\n8 9\n3 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When a request fits, replacing the room with the earliest end time can discard a room that would be useful later. This input leaves the submission with end times 3 and 4, so it misses the final request; all four requests can be scheduled with two rooms.",
+    "example": "4 2\n0 2\n0 3\n3 4\n2 5",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When a film fits in multiple rooms, assign it to the room with the latest finishing time not exceeding its start, not the earliest-free room. In the counterexample, after scheduling [0,2] and [0,3], the room finish times are 2 and 3. For [3,4], the submission uses the room ending at 2, leaving none available for [2,5]. Using the room ending at 3 preserves the room ending at 2, allowing all four films.",
+    "example": "4 2\n0 2\n0 3\n3 4\n2 5",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the exchange argument for your greedy choice. What happens when an early repair fits its deadline but takes enough time to block two shorter repairs?",
+    "example": "3\n4 4\n3 5\n3 6",
+    "spoils": null,
+    "from_case": "repair_queue"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Remember that the dials wrap around modulo 10, which means a dial can complete full rotations (multiples of 10 steps) to stay aligned with its neighbors. Consider using dynamic programming to account for the possibility of dials turning past 9.",
+    "example": "3\n9 0 9",
+    "spoils": null,
+    "from_case": "ring_dials"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the tank-capacity constraint: the cheapest price seen so far cannot necessarily fuel every later segment. Think about whether that fuel could physically have been carried that far.",
+    "example": "2 4 2\n0 1\n2 100",
+    "spoils": null,
+    "from_case": "road_fuel"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit duplicate handling in a monotonic stack. Because “lower” is strict, an equal-height mast can see the current mast but still blocks visibility to taller masts behind it; treating equals like smaller heights loses that blocker.",
+    "example": "3\n3 2 2",
+    "spoils": null,
+    "from_case": "signal_masts"
+   }
+  ]
+ },
+ "market_stalls": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When the loop takes the first plot in the sorted order, how does that choice affect what it can pick later?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does always picking the single plot with the highest earnings guarantee that you can still achieve the optimal overall total for K plots?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When you choose a plot, could the total from a different combination of plots be larger, even if each plot in that combination earns less individually?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When the loop commits to the current plot, have you considered the opportunity cost of making both adjacent plots unavailable? What if selecting those two instead would leave the rest of the ring equally usable?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice property. If the plot with the largest payout has two valuable neighbors, can you still get the best total after taking it?",
+    "example": "4 2\n10 9 1 8",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A purely greedy strategy fails because choosing a single large element can block its two neighbors whose combined value is greater. Consider using dynamic programming (or a greedy approach with an undo/replacement mechanism) instead.",
+    "example": "4 2\n10 11 10 1\n",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Think again about the greedy-choice property: taking the highest-earning plot can block two plots that work well together. Inputs where the best plots are clustered can expose the issue.",
+    "example": "5 2\n10 9 1 1 9",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy-choice property for a weighted independent set on a cycle. Choosing the highest-valued plot can block both neighbors, and those neighbors may be worth more together than the chosen plot plus the best remaining compatible plot; this is especially relevant when K is close to N/2.",
+    "example": "4 2\n10 9 1 9",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Your code picks plots 1 and 3 and prints 6. Plots 2 and 4 give the optimal total of 7. To fix the greedy approach, let later picks undo earlier ones: add the current maximum w to the total, then replace its entry and its two neighbors of weights L and R with one entry of weight L + R - w. Picking that entry later swaps w for both neighbors. Use a max heap and a doubly linked ring, make exactly K picks, and skip the contraction after the last pick.",
+    "example": "4 2\n5 4 1 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A purely greedy choice of picking the highest-value available plot can prevent you from picking two other high-value plots.",
+    "example": "5 2\n6 10 6 1 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Choosing the highest-earning available plot first can block a better combination. Use dynamic programming for the maximum weight selection of exactly K nonadjacent plots, handling the ring by considering whether plot 1 is selected.",
+    "example": "4 2\n10 9 1 9",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The descending-value greedy can block two slightly smaller plots that could both have been chosen. Here it selects the 10 at plot 1, which blocks the 9s at plots 2 and 5. It can then choose only one of the adjacent 1s, giving 11. Plots 2 and 5 are not adjacent and give the optimal total 18.",
+    "example": "5 2\n10 9 1 1 9",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice of room when more than one is available. In this example, how does the room chosen for the second film affect whether the long film can start at time 0?",
+    "example": "3 2\n0 1\n2 3\n0 4",
+    "spoils": null,
+    "from_case": "projector_rooms"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A pure greedy choice based on deadlines can commit you to a very long repair early on, blocking multiple shorter repairs later. Consider using a priority queue (max-heap) to replace previously accepted repairs when a better option arises.",
+    "example": "3\n9 10\n5 12\n5 12",
+    "spoils": null,
+    "from_case": "repair_queue"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider treating the displayed digits as fixed heights: moves wrap around modulo 10, so a full rotation can sometimes reduce the number of moves needed across a dip followed by a rise.",
+    "example": "3\n8 1 8",
+    "spoils": null,
+    "from_case": "ring_dials"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the tank-capacity and fuel carry-over invariant: a past cheap price can apply to later legs only while fuel bought at that price remains in the tank. Using the minimum price seen so far for every later gap ignores the C-litre limit and can undercount when an expensive station is more than C kilometres after the cheap one.",
+    "example": "2 4 2\n0 1\n2 10",
+    "spoils": null,
+    "from_case": "road_fuel"
+   }
+  ]
+ },
+ "bead_string": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When you add the scores for the two sides of a split, what are you assuming about which beads can become neighbours?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "What happens when removing an inner group of beads allows beads on either side of that group to be removed together as a single block?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Does splitting the interval at a fixed position cover every possible order of removals, especially when beads from opposite sides can become neighbours after other beads are removed?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "What can happen to two beads of the same colour separated by a different colour after the middle bead is removed?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit subproblem independence in interval DP. When a gap closes, can matching beads on opposite sides of a split score more together than they would separately?",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about interval DP state design. Your current 2D state only combines completely independent subsegments, but taking out middle beads allows beads of the same colour on both sides to merge together into a larger group.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the interval-DP state: after removing beads inside an interval, matching colours that were separated can become adjacent and earn a larger combined score. Consider whether the state remembers enough about such beads.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the interval-DP state and its independence invariant: splitting at a boundary assumes both sides are solved separately, but removing a middle block can make equal-coloured beads from opposite sides adjacent. The state must account for such future merges; the input 1 2 1 exposes this issue.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Your code prints 3, but removing the middle bead first lets the two 1s join for a total of 1 + 4 = 5. The split recurrence misses that merge. Try dp(l, r, k), where k counts extra beads of color c[r] attached to the right end. You can remove that end group on its own or clear the gap to an earlier bead of the same color and merge them.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Your 2D interval DP only combines separate intervals and cannot represent the situation where removing an inner subsegment brings the outer beads of the same colour together. You need an additional state parameter tracking how many beads of the same colour are attached to the boundary (similar to the classic 'Remove Boxes' DP).",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The interval DP only considers splitting an interval into two parts. It misses the benefit of removing beads between two same-colour groups first, so those groups can be removed together.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The DP only partitions the original index interval, so it never models equal-coloured beads becoming adjacent after an intervening block is removed. For 1 2 1, remove the 2 for 1 coin, then remove the merged run 1 1 for 4 coins, totaling 5. The submission returns 3. The recurrence needs extra state for a same-coloured group attached to an interval, as in the remove-boxes DP.",
+    "example": "3\n1 2 1\n",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the monotonicity assumption behind the sliding window. Could a later negative reading make a window valid after you've already discarded its start?",
+    "example": "2 0\n1 -1",
+    "spoils": null,
+    "from_case": "calm_stretch"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Consider dynamic programming instead of a greedy check. When weights can be negative, a group's sum can be strictly smaller than the weights of the individual crates inside it, which invalidates both your lower bound and the greedy splitting logic.",
+    "example": "2 1\n2 -1",
+    "spoils": null,
+    "from_case": "fair_split"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy choice based on cost per newly covered metre: a locally best ratio can lead to a higher total cost. Think about dynamic programming over coverage boundaries for this weighted interval problem.",
+    "example": "4 4\n1 1 1\n1 2 3\n3 4 1\n2 4 100",
+    "spoils": null,
+    "from_case": "festival_shade"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the state-space shortest-path concept: the ticket changes the optimization, so the optimal route need not be an ordinary shortest path. A much more expensive route containing one large toll can win after that toll is made free, while your bookkeeping only evaluates one ordinary shortest path.",
+    "example": "3 3\n1 2 1\n2 3 1\n1 3 4",
+    "spoils": null,
+    "from_case": "free_ticket"
+   }
+  ]
+ },
+ "lantern_cave": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What does seen tell you about how much oil was left the first time you reached a cell?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "What information uniquely defines whether visiting a cell again could be useful or redundant?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Is reaching a cell always equivalent for future exploration, regardless of how much oil remains?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "What information does marking a cell in `seen` discard, and could reaching that same cell later with a different amount of oil change what is possible afterward?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Rethink what counts as a state in BFS. Can the first route to a cell run out of oil there while another route to the same cell can still continue?",
+    "example": "2 3 2\n.L#\n...",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about your BFS state representation. Visiting a cell in the fewest steps does not guarantee you arrived with the most oil to continue onward.",
+    "example": "2 3 2\n.L#\n...",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit what counts as a BFS state: reaching the same cell with different amounts of oil can lead to different outcomes. A route that reaches a cell later after a refill may still be useful even if that cell was already visited.",
+    "example": "3 4 3\n..L.\n...#\n....",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the search state: remaining oil matters, so the first arrival at a cell is not always the best state. A later arrival may have more oil after refueling, and an optimal path can even revisit a cell; your position-only visited array discards that possibility.",
+    "example": "3 5 5\n.....\n.#L#.\n...#.",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Track (row, col, oil) in seen. The submission first reaches the lower middle cell with 0 oil and then skips a visit to that cell with 1 oil via the barrel. It prints -1, but right, down, right reaches the goal in 3 steps.",
+    "example": "2 3 2\n.L#\n...",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A cell may need to be visited more than once (for example, stepping through a cell to reach a lantern and then backtracking through it with full oil). Storing just `seen[y][x]` prevents revisiting cells with more oil.",
+    "example": "4 3 4\n..L\n#.#\n#.#\n#..\n",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "A cell can be reached with different amounts of oil. Marking it visited the first time can discard a later arrival with enough oil to continue. Track fuel as part of the state, or keep only the best fuel seen at each cell.",
+    "example": "3 4 3\n..L#\n....\n###.",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The visited array ignores remaining oil. Reaching a cell earlier can leave less oil than reaching it later after refilling, so a later state may be necessary. For example, the direct path reaches (0,3) with only 1 oil, while a path through the barrel can return there with 3 oil. Track remaining oil in the state, or keep the maximum oil seen at each cell and allow a state when it improves that value.",
+    "example": "2 6 4\n......\n..L###",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property. Could using the lightest crate on the first trip make the remaining crates harder to pack?",
+    "example": "5 5\n1 2 2 2 3",
+    "spoils": null,
+    "from_case": "lift_loads"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A purely greedy strategy fails because choosing a single large element can block its two neighbors whose combined value is greater. Consider using dynamic programming (or a greedy approach with an undo/replacement mechanism) instead.",
+    "example": "4 2\n10 11 10 1\n",
+    "spoils": null,
+    "from_case": "market_stalls"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy room-assignment invariant: when multiple rooms are free, the choice of which room to use can affect later requests. Look for inputs where a short request is followed by a longer request with an earlier start time.",
+    "example": "4 2\n0 1\n0 2\n3 4\n1 5",
+    "spoils": null,
+    "from_case": "projector_rooms"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "This is a greedy-selection issue: accepting every fitting repair in deadline order is not safe when processing times differ. A long repair with an early deadline can block several shorter repairs, so reconsider the greedy-choice property for maximizing the number of jobs rather than making irreversible accept/reject decisions.",
+    "example": "3\n5 5\n2 6\n2 6",
+    "spoils": null,
+    "from_case": "repair_queue"
+   }
+  ]
+ },
+ "two_couriers": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "How might sending the closer courier now affect how far the couriers have to walk for later calls?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does always sending the currently closer courier to answer a call guarantee the minimum total distance in the long run?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Could choosing the nearer courier for the current call always lead to the least total distance for all the calls that remain?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When you choose the courier with the smaller distance to the current call, what information about later calls are you ignoring?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property. Can sending the closest courier now cost more later if another call comes in at the spot they just left?",
+    "example": "3\n5 3 5",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice does not work because sending the closer courier right now might pull them away from a future call that only they could have answered cheaply. Consider using dynamic programming instead.",
+    "example": "3\n10 6 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy-choice property: the courier closest to this call may be more valuable for a later one. Think about dynamic programming that accounts for both couriers’ positions.",
+    "example": "3\n10 6 10",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "This is a greedy-choice-property issue: the nearest courier is not always the right one to move, since the courier left behind determines the state for later calls. Revisit optimal substructure and state-based reasoning, and consider inputs that alternate between two positions after a setup call.",
+    "example": "4\n3 1 0 1",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 9, but the minimum is 8. Leave the courier who answered the first call at 5 for the last call, and send the other courier from 0 to 3. For an O(N^2) DP, after call i one courier is at x_i. Store the minimum cost for each possible last call j of the other courier, using j = 0 if they are still at the start. Try assigning the next call to either courier.",
+    "example": "3\n5 3 5",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice does not always lead to an optimal global solution. Moving one courier might be slightly more expensive right now, but could leave the other courier in a prime position for subsequent calls.",
+    "example": "3\n10 6 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Choosing the nearest courier now can leave both couriers poorly placed for later calls. Track the minimum cost for each possible position of the courier who did not answer the latest call.",
+    "example": "3\n10 4 0",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The nearest-courier choice can place the wrong courier at a tied request. For 2, 1, 100, the submission moves one courier 0→2→1 and then to 100, costing 2+1+99=102. Instead, move one courier to 2, the other to 1, and then use the courier at 2 for 100, costing 2+1+98=101.",
+    "example": "3\n2 1 100",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property: does the best single path have to belong to an optimal pair? On this input, check whether the second walker can visit both cells that still have berries.",
+    "example": "2 3\n0 2 1\n1 2 0",
+    "spoils": null,
+    "from_case": "two_walkers"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy approach based on sorting does not work because picking a larger number can prevent you from using smaller numbers that would combine to form an even larger result. Think about linear basis over GF(2) (Gaussian elimination on bits).",
+    "example": "3\n5 4 3",
+    "spoils": null,
+    "from_case": "badge_codes"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the interval-DP state: after removing beads inside an interval, matching colours that were separated can become adjacent and earn a larger combined score. Consider whether the state remembers enough about such beads.",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "bead_string"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the monotonicity invariant required by a two-pointer sliding window. With negative readings, removing a left element can increase the sum and adding a right element can decrease it, so the shrinking rule may discard a prefix that becomes useful later.",
+    "example": "3 0\n-1 2 -2",
+    "spoils": null,
+    "from_case": "calm_stretch"
+   }
+  ]
+ },
+ "fair_split": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When adding the next crate would put the current group over the limit, what guarantees that the group would still be over the limit by the time it ends?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "How does your logic in `groups(limit)` decide when to end a group, and does that greedy choice still work when adding the next crate could decrease the current group's total weight?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "What property does the `groups(limit)` count need to have for the binary search to work, and does it still have that property when crate weights can be negative?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "In groups(limit), what assumption makes it safe to finalize the current group as soon as load + v exceeds limit?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy feasibility check. If a running sum exceeds the limit, can a later negative weight bring it back within the limit before the group ends?",
+    "example": "4 2\n1 1 1 -1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Consider dynamic programming instead of a greedy check. When weights can be negative, a group's sum can be strictly smaller than the weights of the individual crates inside it, which invalidates both your lower bound and the greedy splitting logic.",
+    "example": "2 1\n2 -1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the monotonicity assumptions behind the binary search and greedy feasibility check when group weights can be negative. The lower bound based on the heaviest individual crate may also fail.",
+    "example": "2 1\n5 -10",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy feasibility invariant used by the binary search. With negative weights, a prefix that exceeds the limit can later fall below it, so cutting immediately is not justified; moreover, max(w) is not a valid lower bound because cancellation can make the optimum smaller.",
+    "example": "2 1\n5 -5\n",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 4, but the split [2, 2, -1] | [3] gives strain 3. The total is 6, so no split into two groups can do better. At limit 3, the greedy scan cuts before the second 2, even though the next crate brings that group's sum back down to 3. Negative weights can also make max(w) exceed the optimum. Use prefix sums P and let dp[g][i] be the minimum strain for the first i crates in exactly g groups. Try every last cut j from g-1 to i-1 and minimize max(dp[g-1][j], P[i] - P[j]). Set dp[0][0] to negative infinity and impossible states to positive infinity. This computes dp[K][N] in O(KN^2) time.",
+    "example": "4 2\n2 2 -1 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When crate weights can be negative, a group containing a large positive weight can also contain negative weights, making the maximum group weight strictly less than max(w). Furthermore, a greedy strategy cannot correctly determine if a valid partition exists with negative weights.",
+    "example": "2 1\n10 -5",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "With negative weights, the largest individual crate is not necessarily a lower bound on a group’s total weight. The greedy group-count check also relies on nonnegative weights.",
+    "example": "2 1\n-1 -1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The lower bound max(w) is invalid with negative weights: a crate can be grouped with a later negative crate, making the group sum smaller than that crate's weight. For K=1, the only group is the entire row, so [5,-4] has strain 1, but the binary search never considers limits below 5 and prints 5. The greedy cutting rule is also not generally valid when weights can be negative.",
+    "example": "2 1\n5 -4",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property. A short tent can have the lowest cost per newly shaded metre even when a longer tent makes it redundant.",
+    "example": "2 2\n1 1 1\n1 2 3",
+    "spoils": null,
+    "from_case": "festival_shade"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about layered graphs or state-space Dijkstra. A path that has the smallest total weight before applying the ticket is not necessarily the path with the smallest cost after making one edge free, especially when an alternative path has one very large edge.",
+    "example": "3 3\n1 2 10\n2 3 10\n1 3 100",
+    "spoils": null,
+    "from_case": "free_ticket"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the unrestricted Huffman-style greedy idea: the row order means only neighboring piles can be merged, so the set of allowed merge choices is different. Uneven weights can expose this.",
+    "example": "4\n1 100 1 1",
+    "spoils": null,
+    "from_case": "grain_piles"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think again about weighted vertex cover on a tree, typically handled with tree dynamic programming. The two BFS parity classes are each valid covers, but an optimal cover may mix vertices from both classes, so taking the cheaper entire class is insufficient.",
+    "example": "4\n5 1 1 5\n1 2\n2 3\n3 4",
+    "spoils": null,
+    "from_case": "guard_posts"
+   }
+  ]
+ },
+ "tile_swaps": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Can you always reach the smallest row using only swaps that make the row smaller right away?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does only swapping adjacent digits when the left digit is strictly greater than the right digit allow all possible moves that could ultimately lead to a smaller string?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Can the left-to-right order of every pair of tiles change through the allowed swaps, and how does that affect the smallest row your program can reach?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Could reaching the lexicographically smallest reachable row ever require making an allowed swap that makes the row temporarily larger?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property: can a legal swap that temporarily makes the row larger help a smaller digit reach the front?",
+    "example": "423",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about invariants and relative order: which pairs of digits can never swap, and which can always move past each other? A local greedy swap only when adjacent elements are inverted can get stuck when a digit needs to move past a smaller digit of opposite parity.",
+    "example": "201",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit time complexity: repeated full scans can take quadratic time on long inputs with many inversions, such as a block of larger odd digits followed by smaller even digits.",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think of the row as two order-preserving subsequences—odd digits and even digits—and look for their lexicographically smallest interleaving, rather than applying bubble sort. A same-parity descent can block a smaller opposite-parity tile from moving far enough left, so the process may stop prematurely.",
+    "example": "512",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The program prints 423, but the minimum is 342. The legal sequence 423 → 432 → 342 starts with a swap that temporarily makes the row larger. Digits of the same parity keep their relative order, so split the row into even and odd subsequences and repeatedly take the smaller available front digit.",
+    "example": "423",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Tiles can be swapped whenever their digits have different parity, regardless of which one is larger. A tile may temporarily move to the right (swapping with a larger tile of different parity) to allow a smaller tile to move left.",
+    "example": "534",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "A move that initially increases the row can enable a smaller digit to move left later. Swapping only adjacent descending pairs can therefore miss the lexicographically smallest reachable row.",
+    "example": "514",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The submission only makes swaps that immediately improve the string, but a temporarily worsening swap may enable a larger improvement. For 201, swap 0 and 1 to obtain 210, then swap 2 and 1 to obtain 120. The submission stops at 201, while 120 is reachable and lexicographically smallest. More generally, even digits can never change their relative order, nor can odd digits, so the task is to form the lexicographically smallest interleaving of those two fixed subsequences.",
+    "example": "201",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice when the prefix balance goes negative. On this input, the most recent '?' costs more to flip than an earlier one.",
+    "example": "(??)\n1 2\n2 1",
+    "spoils": null,
+    "from_case": "torn_brackets"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy strategy of picking the steepest individual uphill segments fails because a single trade can span across a small dip to achieve a larger overall profit. Consider using dynamic programming instead.",
+    "example": "4 1\n1 5 2 6",
+    "spoils": null,
+    "from_case": "trade_windows"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the assumption that sorting makes the best pair adjacent: bitwise AND does not have that property. Try checking whether an intermediate value can reduce the AND of two better endpoints.",
+    "example": "3\n9 10 13",
+    "spoils": null,
+    "from_case": "twin_masks"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "This is a greedy-choice-property issue: the nearest courier is not always the right one to move, since the courier left behind determines the state for later calls. Revisit optimal substructure and state-based reasoning, and consider inputs that alternate between two positions after a setup call.",
+    "example": "4\n3 1 0 1",
+    "spoils": null,
+    "from_case": "two_couriers"
+   }
+  ]
+ },
+ "signal_masts": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What guarantees that every mast counted by the addition after the while loop can see the current mast?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When you add `len(stack)` to `total`, can the current mast actually see every single element currently remaining in the stack?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "After a mast is popped, is it always safe to treat the remaining stack as though that mast never stood between the current mast and an earlier one?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When a mast is popped, what guarantees that no later visibility check depends on remembering that mast was present rather than only the heights left on the stack?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the monotonic stack invariant. In a strictly decreasing row, which masts are still on the stack when you reach the last mast, and which ones can it see?",
+    "example": "3\n3 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Revisit monotonic stack visibility: a mast cannot see past the first mast taller than itself, so adding the entire remaining stack size overcounts pairs, such as in strictly decreasing sequences.",
+    "example": "3\n3 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the monotonic-stack invariant when equal heights are involved. A mast of the same height can block a pair even when a taller mast remains deeper in the stack; consider which previous masts the stack length is counting.",
+    "example": "4\n5 4 3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit duplicate handling in a monotonic stack. Because “lower” is strict, an equal-height mast can see the current mast but still blocks visibility to taller masts behind it; treating equals like smaller heights loses that blocker.",
+    "example": "3\n3 2 2",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 3, but the correct answer is 2: the middle mast blocks the first and last masts from seeing each other. Pop and count strictly shorter masts, then count only the remaining stack top, if any. If that top has the same height as the current mast, replace it with the current mast.",
+    "example": "3\n3 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A mast cannot see all the remaining taller masts in the stack—only the nearest one blocks the view to any others behind it.",
+    "example": "3\n3 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The stack does not mean every stored mast can see the current one. A taller mast between them can block visibility, so counting `len(stack)` overcounts; for distinct heights, only the nearest remaining taller mast can see the current mast.",
+    "example": "3\n3 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Equal heights are mishandled. When an equal-height mast is popped, the next mast remaining on the stack is still counted, even though the popped equal mast blocks visibility because it is not strictly lower than the new mast. For [5, 3, 3], masts 1 and 3 do not see each other, so the answer is 2, but the submission prints 3.",
+    "example": "3\n5 3 3",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit interval dynamic programming. How might overpainting help when two panels of the same colour are separated by a different colour?",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "stencil_wall"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about invariants and relative order: which pairs of digits can never swap, and which can always move past each other? A local greedy swap only when adjacent elements are inverted can get stuck when a digit needs to move past a smaller digit of opposite parity.",
+    "example": "201",
+    "spoils": null,
+    "from_case": "tile_swaps"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy choice using the priority-queue concept: when a prefix needs an extra opening bracket, does the most recent torn place always have the smallest cost increase?",
+    "example": "(??)\n1 100\n100 1",
+    "spoils": null,
+    "from_case": "torn_brackets"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the dynamic-programming state for bounded stock trading. With a transaction limit, one trade may deliberately span a valley and combine two rises, so maximal nondecreasing runs are not independent choices.",
+    "example": "4 1\n1 5 4 10",
+    "spoils": null,
+    "from_case": "trade_windows"
+   }
+  ]
+ },
+ "grain_piles": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What guarantees that the two piles your program picks are allowed to merge?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Are you allowed to merge any two piles at any moment, or does their position in the row matter?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "What does the problem require the two piles in each step to have in common, and does choosing the two smallest piles always respect that requirement?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Does the heap ever check whether the two piles it removes are neighbours in the row?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Think about interval dynamic programming: each merged pile covers a contiguous stretch of the original row. Are the two piles the heap picks first actually neighbors?",
+    "example": "3\n1 4 2",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy heap approach solves the problem when any two piles can be combined, but here you can only merge adjacent piles in the row. Revisit this problem using interval dynamic programming.",
+    "example": "4\n10 1 10 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the unrestricted Huffman-style greedy idea: the row order means only neighboring piles can be merged, so the set of allowed merge choices is different. Uneven weights can expose this.",
+    "example": "4\n1 100 1 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think about interval dynamic programming and the optimal substructure of contiguous groups. The heap implements unconstrained Huffman merging, which may combine non-neighbouring piles; an input with the two lightest piles separated by a heavy one exposes this.",
+    "example": "3\n1 100 2",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The heap merges the two 1s even though they aren't adjacent, so it prints 6. Either legal first merge costs 3, and the final merge costs 4, so the correct output is 7. Use interval DP: set dp[i][i] = 0, then try every split of each longer interval. Add the best combined cost of its two halves to the interval's total weight. Prefix sums give each interval's weight in O(1), for O(N^3) time overall.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "You can only merge adjacent (neighbouring) piles, not any arbitrary pair of piles. A greedy approach with a priority queue (like Huffman coding) does not preserve the order of the piles; consider using dynamic programming instead.",
+    "example": "4\n3 1 4 2",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The two smallest piles cannot always be merged: only neighboring piles may be combined. Use interval DP, where dp[l][r] is the minimum cost to merge piles l through r; try every split and add the interval’s total weight.",
+    "example": "3\n1 100 2",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The heap algorithm implements Huffman merging, but piles may only be merged when adjacent. For [1,3,2], it incorrectly merges 1 and 2 first, producing cost 9. Valid orders cost 10 (merge 1 and 3, then 2) or 11 (merge 3 and 2, then 1), so the minimum is 10. Use interval dynamic programming, such as dp[l][r] = min(dp[l][k] + dp[k+1][r] + sum(l,r)).",
+    "example": "3\n1 3 2",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit tree dynamic programming for minimum-weight vertex cover. On this path, can you get a cheaper cover by choosing halls from both BFS parity groups?",
+    "example": "4\n10 1 1 10\n1 2\n2 3\n3 4",
+    "spoils": null,
+    "from_case": "guard_posts"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice like always taking down the smallest lamp does not lead to the optimal total pay, as seen when taking down a larger middle lamp yields a much bigger product. Revisit this problem using interval dynamic programming, thinking about which lamp is removed last in a given range instead of first.",
+    "example": "3\n3 5 8",
+    "spoils": null,
+    "from_case": "lamp_chain"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit what counts as a BFS state: reaching the same cell with different amounts of oil can lead to different outcomes. A route that reaches a cell later after a refill may still be useful even if that cell was already visited.",
+    "example": "3 4 3\n..L.\n...#\n....",
+    "spoils": null,
+    "from_case": "lantern_cave"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy choice in this bin-packing problem: filling the heaviest remaining crate’s trip with the lightest crates is not always compatible with an optimal partition. An input can make that choice consume a crate that would pack better with other crates; with only 16 crates, think about subset states rather than a fixed pairing rule.",
+    "example": "5 10\n3 3 3 4 6",
+    "spoils": null,
+    "from_case": "lift_loads"
+   }
+  ]
+ },
+ "stencil_wall": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Does each colour change counted by your loop have to correspond to a separate stroke?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Can a single stroke paint over multiple panels that ultimately end up separated by a different color?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Does every change between neighbouring final colours necessarily require a separate stroke, even when later strokes can cover panels painted earlier?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Could an earlier stroke extend across a panel that is later painted over, so that it contributes to more than one final run?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit interval dynamic programming. How might overpainting help when two panels of the same colour are separated by a different colour?",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about interval dynamic programming. A greedy count of contiguous segments fails when a single wide stroke can paint the endpoints and later be overwritten in the middle.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider how overpainting can let one stroke contribute to separated panels of the same final colour. Inputs with a colour appearing on both sides of another colour can expose the issue.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think in terms of interval dynamic programming and overlapping strokes. Counting color runs assumes each run is painted separately, but a broad stroke can be partially overpainted to create multiple runs of the same outer color.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Your program prints 3, but the optimum is 2: paint all three panels colour 1, then repaint the middle panel colour 2. Try interval DP: the leftmost panel can be painted separately or share a stroke with a later panel of the same colour.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A stroke can cover a large range and later be partially overwritten by another stroke. For example, painting the entire wall one color first can allow non-adjacent panels of the same color to share a single stroke.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "A stroke can cover panels that end up with the same colour even when other colours lie between them. For example, paint that colour across the whole block first, then paint the intervening panels.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Overpainting can hide earlier strokes, so the answer is not simply the number of colour runs. For 1 2 1, paint all three panels colour 1, then repaint the middle panel colour 2, using 2 strokes. The submission counts 3.",
+    "example": "3\n1 2 1",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property: can a legal swap that temporarily makes the row larger help a smaller digit reach the front?",
+    "example": "423",
+    "spoils": null,
+    "from_case": "tile_swaps"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about the data structure used to pick which '?' to change to an opening bracket. When balance drops below zero, should you always revert the most recent torn place, or the one that minimizes the cost difference?",
+    "example": "(??)\n1 2\n10 1",
+    "spoils": null,
+    "from_case": "torn_brackets"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider how trade intervals relate to maximal rising runs: with a limited number of trades, one trade may span more than one such run.",
+    "example": "4 1\n1 3 2 4",
+    "spoils": null,
+    "from_case": "trade_windows"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the bitwise-greedy idea: numerical adjacency is not a valid reduction for maximizing AND, since an intermediate value can break the bits shared by two nonadjacent values. Both adjacent pairs can have a smaller AND than the first and third values.",
+    "example": "3\n5 6 13",
+    "spoils": null,
+    "from_case": "twin_masks"
+   }
+  ]
+ },
+ "lamp_chain": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "How does taking down the dimmest lamp first affect what you can earn from the lamps that remain?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does removing the lamp with the smallest brightness first always guarantee the maximum possible total pay?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Does always removing the dimmest remaining lamp guarantee the largest total pay, regardless of the order?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When choosing a lamp, have you considered whether a different valid removal order could change which lamps are its neighbors when it is taken down?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice property. How does removing the dimmest lamp at one end first change the middle lamp's payout?",
+    "example": "3\n2 3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice like always taking down the smallest lamp does not lead to the optimal total pay, as seen when taking down a larger middle lamp yields a much bigger product. Revisit this problem using interval dynamic programming, thinking about which lamp is removed last in a given range instead of first.",
+    "example": "3\n3 5 8",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy-choice assumption: removing the dimmest remaining lamp first is not always best because the payoff depends on which neighbors remain. Think about the interval-DP perspective.",
+    "example": "3\n1 2 3",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy-choice property: the current minimum is not necessarily safe to remove first, because another removal can give it more valuable neighbors. This is an interval-DP-style problem, where choices within a segment interact through the lamps remaining as boundaries.",
+    "example": "3\n1 2 3",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 22, but removing lamps of brightness 3, 2, then 4 earns 24 + 8 + 4 = 36. For interval DP, pad the row with 1s and try each lamp as the last one removed in its interval. At that point its neighbors are the two fixed boundaries, so you can optimize the intervals on either side independently.",
+    "example": "3\n2 3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy strategy of removing the smallest element does not always maximize total pay; consider using dynamic programming instead (the classic Burst Balloons approach).",
+    "example": "3\n3 5 8",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Choosing the currently smallest lamp to remove is not always optimal; the best removal order depends on which lamps remain as neighbors. Consider interval dynamic programming over the lamp that is removed last in each interval.",
+    "example": "3\n1 2 3",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Removing the current minimum is not optimal because a lamp's value can be amplified by keeping it until both neighbors are large. For [1,2,3], the submission removes 1, then 2, earning 2+6+3=11. Removing 2 first earns 1*2*3=6, then removing 1 earns 1*1*3=3, and finally 3 earns 3, for 12. This requires interval dynamic programming rather than a greedy strategy.",
+    "example": "3\n1 2 3",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Rethink what counts as a state in BFS. Can the first route to a cell run out of oil there while another route to the same cell can still continue?",
+    "example": "2 3 2\n.L#\n...",
+    "spoils": null,
+    "from_case": "lantern_cave"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "The bin packing problem cannot be solved with a greedy strategy; pairing the largest item with the smallest items does not always yield an optimal grouping. Notice that N is at most 16, which suggests an exact approach using bitmask dynamic programming.",
+    "example": "5 10\n5 5 4 3 3",
+    "spoils": null,
+    "from_case": "lift_loads"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Think again about the greedy-choice property: taking the highest-earning plot can block two plots that work well together. Inputs where the best plots are clustered can expose the issue.",
+    "example": "5 2\n10 9 1 1 9",
+    "spoils": null,
+    "from_case": "market_stalls"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the greedy choice in multi-room interval scheduling: when multiple rooms are available, they are not interchangeable. Always consuming the earliest-free room can destroy a more flexible room and cause a later request with an early start to be rejected, as in this input.",
+    "example": "3 2\n0 5\n6 10\n2 11",
+    "spoils": null,
+    "from_case": "projector_rooms"
+   }
+  ]
+ },
+ "two_walkers": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When the first call to walk() chooses a path, whose berry total is it trying to maximize?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does finding the single best path for the first walker and removing its berries always leave the best choices available to maximize the total berries collected by both walkers together?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Can choosing one highest-value path first ever prevent the two walks together from collecting the most berries?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When the first call zeroes a maximum path, what guarantees that the remaining grid still permits the best possible choice for the second walker?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property: does the best single path have to belong to an optimal pair? On this input, check whether the second walker can visit both cells that still have berries.",
+    "example": "2 3\n0 2 1\n1 2 0",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy approach that finds one best path and then another does not guarantee an optimal combined total. Think about dynamic programming where both walkers move simultaneously.",
+    "example": "3 3\n0 2 2\n1 3 1\n2 2 0",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy-choice assumption: the best pair of routes need not include the best single route. Try a small grid where the middle route scores well alone, but the two outer routes together collect more berries.",
+    "example": "2 3\n0 2 1\n1 2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think again about joint dynamic programming over both walkers, rather than greedily choosing one best path and then another. The optimal pair need not contain the single best path; a valuable zigzag path can block complementary gains that two outer paths would collect.",
+    "example": "3 3\n0 6 5\n5 5 5\n5 6 0",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The program prints 5 on this input, but the correct answer is 6. The best first walk goes down in the middle column, leaving berries in the top-right and bottom-left cells. No single right/down path can visit both of those cells, but the two boundary paths together collect all 6 berries. Use a DP that moves both walkers one step at a time. At step s, track both row indices; each column is s minus its row index. Try all four pairs of moves and count the berries only once when both walkers land on the same cell.",
+    "example": "2 3\n0 2 1\n1 2 0",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Finding one optimal path and then a second path among the remaining berries is a greedy approach that is not always optimal. Consider using dynamic programming to move both walkers simultaneously.",
+    "example": "3 3\n0 100 0\n100 1 100\n0 100 0",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Choosing the best single path first can miss the best pair: the two globally optimal paths may each be less valuable alone but collect more together. Use a joint DP that tracks both walkers’ positions at the same step, counting a cell only once when they coincide.",
+    "example": "2 3\n0 100 1\n1 100 0",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The first walk greedily chooses a maximum-weight single path and removes it, but an optimal pair need not contain a maximum single path. In the example, the first walk takes the middle path with value 4, leaving only one of the two outer berries for the second walk. The optimal paths are the top path and bottom path, whose union has value 6. Use a simultaneous DP for both walkers; when they occupy the same cell, add that cell's berries only once.",
+    "example": "2 3\n0 2 1\n1 2 0",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the idea of a linear basis over GF(2). Can two badges your loop skips have an XOR larger than the value it prints?",
+    "example": "3\n6 5 2",
+    "spoils": null,
+    "from_case": "badge_codes"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about interval DP state design. Your current 2D state only combines completely independent subsegments, but taking out middle beads allows beads of the same colour on both sides to merge together into a larger group.",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "bead_string"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the sliding-window/two-pointer assumption: with negative readings, extending or shrinking a window need not change its sum monotonically. Try an input where a negative value follows a positive one.",
+    "example": "2 0\n1 -1",
+    "spoils": null,
+    "from_case": "calm_stretch"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy feasibility invariant used by the binary search. With negative weights, a prefix that exceeds the limit can later fall below it, so cutting immediately is not justified; moreover, max(w) is not a valid lower bound because cancellation can make the optimum smaller.",
+    "example": "2 1\n5 -5\n",
+    "spoils": null,
+    "from_case": "fair_split"
+   }
+  ]
+ },
+ "badge_codes": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Does the choice that gives the larger XOR now necessarily lead to the largest XOR at the end?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does greedily choosing whether to include a number based solely on whether it immediately increases the current total always lead to the globally optimal subset?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Could two later numbers together improve `best` even when neither one improves it individually?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Have you checked whether a badge rejected early could become useful after `best` changes later in the sorted order?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the idea of a linear basis over GF(2). Can two badges your loop skips have an XOR larger than the value it prints?",
+    "example": "3\n6 5 2",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy approach based on sorting does not work because picking a larger number can prevent you from using smaller numbers that would combine to form an even larger result. Think about linear basis over GF(2) (Gaussian elimination on bits).",
+    "example": "3\n5 4 3",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the concept of a binary linear basis: XOR choices depend on bitwise independence, not just whether each value improves the current result when considered alone. This greedy check can miss an improvement made by combining values it rejected.",
+    "example": "3\n13 6 4",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the XOR linear basis, or Gaussian elimination over GF(2). Processing values in descending numeric order is not enough because a rejected value may be essential in combination with later values; here the greedy reaches 6 but misses 4 xor 3 = 7.",
+    "example": "3\n5 4 3",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission picks 5, skips 4, and prints 6 after XORing with 3. Choosing 4 and 3 gives 7. Build an XOR basis with one entry per highest set bit: if a value's highest set bit already has an entry, XOR the value with that entry and repeat. Store the value when you reach an empty entry, or discard it if it becomes zero. Then scan the basis from highest bit to lowest, XORing each entry into the result only if it increases the result. This takes O(30N) time.",
+    "example": "3\n5 4 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice over the sorted numbers does not work because an optimal subset might require including numbers that temporarily decrease the XOR sum. Consider constructing a basis using Gaussian elimination over GF(2) to find the maximum possible XOR sum.",
+    "example": "3\n4 5 6",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Choosing a value only when it improves the current XOR can miss a combination of values that together improves it. Use a binary linear basis to find the maximum subset XOR.",
+    "example": "3\n10 9 8",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The descending greedy is not sufficient: it rejects 4 because 5 xor 4 is smaller than 5, then chooses 3, producing 6. However, choosing 4 and 3 produces 7, which is the maximum subset XOR.",
+    "example": "3\n5 4 3\n",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit subproblem independence in interval DP. When a gap closes, can matching beads on opposite sides of a split score more together than they would separately?",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "bead_string"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "The two-pointer sliding window technique relies on subarray sums being monotonic as the window boundaries move, which breaks down when the array contains negative numbers. Consider reformulating the problem using prefix sums and thinking about how to find the earliest valid starting index for each ending index.",
+    "example": "2 0\n10 -15",
+    "spoils": null,
+    "from_case": "calm_stretch"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the monotonicity assumptions behind the binary search and greedy feasibility check when group weights can be negative. The lower bound based on the heaviest individual crate may also fail.",
+    "example": "2 1\n5 -10",
+    "spoils": null,
+    "from_case": "fair_split"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider greedy versus shortest-path/dynamic programming over the prefix already covered. Cost per newly covered metre is not a safe greedy key: a cheap short tent can force an unnecessary overlapping payment, while a costlier tent reaches the only useful next tent.",
+    "example": "3 4\n1 2 1\n1 3 4\n4 4 1",
+    "spoils": null,
+    "from_case": "festival_shade"
+   }
+  ]
+ },
+ "trade_windows": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What assumption about when a trade must end is built into the condition that appends to rises?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does an optimal trade always have to start and end within a single strictly increasing run of prices, or could a single trade be more profitable if it spans across a dip?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "What assumption is the code making when it treats each uninterrupted rise as a separate trade?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Does splitting the price history at every decrease still preserve the best choice when the number of allowed trades is limited?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice of treating each rising stretch as a separate trade. If you have only one trade, what happens when a small dip separates two rises?",
+    "example": "4 1\n1 3 2 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy strategy of picking the steepest individual uphill segments fails because a single trade can span across a small dip to achieve a larger overall profit. Consider using dynamic programming instead.",
+    "example": "4 1\n1 5 2 6",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider how trade intervals relate to maximal rising runs: with a limited number of trades, one trade may span more than one such run.",
+    "example": "4 1\n1 3 2 4",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the dynamic-programming state for bounded stock trading. With a transaction limit, one trade may deliberately span a valley and combine two rises, so maximal nondecreasing runs are not independent choices.",
+    "example": "4 1\n1 5 4 10",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Your code prints 2, but buying on day 1 at 1 and selling on day 4 at 4 earns 3. A single trade can span a price dip. For an O(NK) fix, track the best profit for each number of completed trades, with separate states for holding a stamp and holding none.",
+    "example": "4 1\n1 3 2 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A single trade can span across a dip in prices if the overall price increase is larger than any individual rise. Greedy selection of increasing intervals doesn't consider merging them into a single trade; consider using dynamic programming instead.",
+    "example": "4 1\n1 10 9 20",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Summing the largest uninterrupted rising runs can miss a profitable trade that spans a dip. With a limited number of trades, use dynamic programming to account for buying and selling across different days.",
+    "example": "4 1\n1 5 4 6",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The code treats every price drop as a mandatory boundary. With one trade, however, it can be better to hold through a dip: buy at 1 and sell at 6 for profit 5. The code splits this into two rises of profit 4 and returns 4.",
+    "example": "4 1\n1 5 2 6",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit shared set bits: two numbers can have a 1 in the same bit position even if a number between them in sorted order has a 0 there.",
+    "example": "3\n1 2 5",
+    "spoils": null,
+    "from_case": "twin_masks"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice does not work because sending the closer courier right now might pull them away from a future call that only they could have answered cheaply. Consider using dynamic programming instead.",
+    "example": "3\n10 6 10",
+    "spoils": null,
+    "from_case": "two_couriers"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy-choice assumption: the best pair of routes need not include the best single route. Try a small grid where the middle route scores well alone, but the two outer routes together collect more berries.",
+    "example": "2 3\n0 2 1\n1 2 1",
+    "spoils": null,
+    "from_case": "two_walkers"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the XOR linear basis, or Gaussian elimination over GF(2). Processing values in descending numeric order is not enough because a rejected value may be essential in combination with later values; here the greedy reaches 6 but misses 4 xor 3 = 7.",
+    "example": "3\n5 4 3",
+    "spoils": null,
+    "from_case": "badge_codes"
+   }
+  ]
+ },
+ "repair_queue": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What guarantees that accepting a repair just because it fits won't reduce the total number you can finish?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Once your program decides to accept a job, does it ever reconsider that decision if a much shorter job appears later?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Could reconsidering an earlier repair ever leave enough time to finish more repairs overall?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Once a repair is accepted and added to `time`, does the loop ever reconsider whether keeping it prevents more repairs from being completed?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the exchange argument for your greedy choice. What happens when an early repair fits its deadline but takes enough time to block two shorter repairs?",
+    "example": "3\n4 4\n3 5\n3 6",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A pure greedy choice based on deadlines can commit you to a very long repair early on, blocking multiple shorter repairs later. Consider using a priority queue (max-heap) to replace previously accepted repairs when a better option arises.",
+    "example": "3\n9 10\n5 12\n5 12",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the greedy choice: earliest-deadline ordering alone can keep a long repair that should be traded for several shorter ones. Think about the exchange step used in scheduling problems with deadlines.",
+    "example": "4\n5 5\n1 6\n1 7\n1 8",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "This is a greedy-selection issue: accepting every fitting repair in deadline order is not safe when processing times differ. A long repair with an early deadline can block several shorter repairs, so reconsider the greedy-choice property for maximizing the number of jobs rather than making irreversible accept/reject decisions.",
+    "example": "3\n5 5\n2 6\n2 6",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 1: it takes the first repair and then misses both remaining deadlines. If you skip the first repair, the other two finish at hours 2 and 5, so the correct output is 2. Keep sorting by deadline, but store the chosen durations in a max heap. Add each repair, then remove the longest chosen repair if the total duration exceeds the current deadline. The final heap size is the answer.",
+    "example": "3\n3 3\n2 4\n3 5",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Greedily picking every repair that fits can block multiple shorter repairs later. Consider using a priority queue to replace a previously chosen repair that took longer.",
+    "example": "3\n5 5\n2 6\n2 6",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When a repair doesn’t fit, it may be better to remove a longer repair already chosen rather than skip this one. Keep the chosen durations in a max-heap and discard the longest whenever their total exceeds the current deadline.",
+    "example": "3\n4 4\n2 5\n2 5",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Sorting by deadline and greedily accepting every job that fits is not optimal: an early long job can block several shorter jobs. Instead, process jobs by deadline while maintaining a max-heap of accepted durations. Add each job; if the total time exceeds its deadline, remove the longest accepted job. The heap size is the answer. For the counterexample, the submission accepts the 5-hour job and then cannot accept either 3-hour job, while those two jobs can both finish by hour 6.",
+    "example": "3\n5 5\n3 6\n3 6",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit wraparound (modulo 10). Can a dial that ends at 0 still share moves with the dials on either side?",
+    "example": "3\n9 0 9",
+    "spoils": null,
+    "from_case": "ring_dials"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about tank capacity and how far fuel purchased at a cheap station can actually carry you. Once you have traveled distance C past a cheap station, any fuel bought there is completely exhausted, so you cannot continue paying that station's price for subsequent segments.",
+    "example": "2 15 10\n0 1\n10 10",
+    "spoils": null,
+    "from_case": "road_fuel"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the monotonic-stack invariant when equal heights are involved. A mast of the same height can block a pair even when a taller mast remains deeper in the stack; consider which previous masts the stack length is counting.",
+    "example": "4\n5 4 3 4",
+    "spoils": null,
+    "from_case": "signal_masts"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think in terms of interval dynamic programming and overlapping strokes. Counting color runs assumes each run is painted separately, but a broad stroke can be partially overpainted to create multiple runs of the same outer color.",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "stencil_wall"
+   }
+  ]
+ },
+ "calm_stretch": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What guarantees that a starting position skipped by the while loop won't be useful on a later iteration?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "What assumptions does your sliding window technique rely on regarding how the running sum changes as you expand or shrink the window, and are those assumptions always true under the problem constraints?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "What assumption does the loop make about how the sum changes when you extend or shrink a block, and does that still hold when readings can be negative?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "What does your shrinking loop assume about how `total` changes each time `left` advances, and is that assumption guaranteed here?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the monotonicity assumption behind the sliding window. Could a later negative reading make a window valid after you've already discarded its start?",
+    "example": "2 0\n1 -1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "The two-pointer sliding window technique relies on subarray sums being monotonic as the window boundaries move, which breaks down when the array contains negative numbers. Consider reformulating the problem using prefix sums and thinking about how to find the earliest valid starting index for each ending index.",
+    "example": "2 0\n10 -15",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the sliding-window/two-pointer assumption: with negative readings, extending or shrinking a window need not change its sum monotonically. Try an input where a negative value follows a positive one.",
+    "example": "2 0\n1 -1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the monotonicity invariant required by a two-pointer sliding window. With negative readings, removing a left element can increase the sum and adding a right element can decrease it, so the shrinking rule may discard a prefix that becomes useful later.",
+    "example": "3 0\n-1 2 -2",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 1, but the correct answer is 2. The window discards 1 before the later -1 brings the sum of the full block down to 0. Let P be the prefix sums, starting with P[0] = 0. For each end j, find the earliest i < j with P[i] >= P[j] - K. The running maxima of P are nondecreasing, so you can binary search their first j entries for that i and use j - i as the candidate length. This takes O(N log N) time.",
+    "example": "2 0\n1 -1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A two-pointer / sliding window approach fails when elements can be negative, as shrinking the window from the left does not necessarily decrease the sum.",
+    "example": "2 5\n10 -5",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The sliding-window logic assumes that extending a block can only increase its sum. Negative readings break that assumption, so a block that was previously too large may become valid when extended.",
+    "example": "2 1\n2 -2",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The two-pointer invariant fails because readings may be negative: removing a negative value can increase the window sum, so a start discarded earlier may later form a valid longer block. For example, after discarding 1 in [1, -1], the algorithm misses that the whole block has sum 0. Use prefix sums and a data structure that can find the earliest prefix index with prefix[right] - prefix[index] <= K, such as a monotonic prefix stack plus binary search, or a balanced ordered structure.",
+    "example": "2 0\n1 -1",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy feasibility check. If a running sum exceeds the limit, can a later negative weight bring it back within the limit before the group ends?",
+    "example": "4 2\n1 1 1 -1",
+    "spoils": null,
+    "from_case": "fair_split"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy strategy based on cost-per-metre does not work here because choosing a locally cost-effective tent can lock you into paying for extra tents later. Think about dynamic programming or modeling this as a shortest path problem instead.",
+    "example": "3 3\n1 2 2\n1 3 4\n3 3 10",
+    "spoils": null,
+    "from_case": "festival_shade"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the state compression in your Dijkstra: keeping only the ordinary shortest distance to each town can discard a route that becomes better after using the ticket. Look for an input where a slightly longer route has a much larger edge to waive.",
+    "example": "4 4\n1 2 5\n2 4 5\n1 3 1\n3 4 10",
+    "spoils": null,
+    "from_case": "free_ticket"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think about interval dynamic programming and the optimal substructure of contiguous groups. The heap implements unconstrained Huffman merging, which may combine non-neighbouring piles; an input with the two lightest piles separated by a heavy one exposes this.",
+    "example": "3\n1 100 2",
+    "spoils": null,
+    "from_case": "grain_piles"
+   }
+  ]
+ },
+ "free_ticket": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When deciding whether to update dist[x], is your program comparing routes by the cost you actually want to minimize?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does the optimal route using the free ticket always have to be the one that has the smallest total toll before applying any ticket?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Does the route that minimizes the ordinary toll necessarily also give the best result after using the ticket?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When Dijkstra settles town N, what information about the other possible routes to it has already been discarded before you choose biggest[n]?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the state in Dijkstra’s algorithm: when is it safe to discard a route to the same town? Compare the two routes in this input before and after applying the ticket.",
+    "example": "4 4\n1 2 2\n2 4 2\n1 3 1\n3 4 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about layered graphs or state-space Dijkstra. A path that has the smallest total weight before applying the ticket is not necessarily the path with the smallest cost after making one edge free, especially when an alternative path has one very large edge.",
+    "example": "3 3\n1 2 10\n2 3 10\n1 3 100",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the state compression in your Dijkstra: keeping only the ordinary shortest distance to each town can discard a route that becomes better after using the ticket. Look for an input where a slightly longer route has a much larger edge to waive.",
+    "example": "4 4\n1 2 5\n2 4 5\n1 3 1\n3 4 10",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the state-space shortest-path concept: the ticket changes the optimization, so the optimal route need not be an ordinary shortest path. A much more expensive route containing one large toll can win after that toll is made free, while your bookkeeping only evaluates one ordinary shortest path.",
+    "example": "3 3\n1 2 1\n2 3 1\n1 3 4",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The route with the lowest toll before using the ticket can differ from the best route after using it. The submission prints 1 by going through town 2, but using the ticket on the direct road from 1 to 3 costs 0. Run Dijkstra with two states per town: ticket unused and ticket used. Paying a toll keeps the ticket state unchanged; taking a road for free switches it from unused to used.",
+    "example": "3 3\n1 2 1\n2 3 1\n1 3 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "The optimal route with a free ticket does not have to be the shortest path before the ticket is applied. Consider running Dijkstra's algorithm on an expanded state graph that tracks whether the ticket has already been used.",
+    "example": "3 3\n1 2 2\n2 3 2\n1 3 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The best route with a free road may not be the shortest route when all tolls are charged. Consider routes where a slightly more expensive route has one very expensive road that the ticket can waive.",
+    "example": "4 4\n1 2 5\n2 4 5\n1 3 10\n3 4 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The program assumes the optimal route is a shortest route before using the ticket. That is false: a much more expensive route can become cheapest if it contains one very large toll. Model the ticket as a second Dijkstra state, tracking whether it has already been used, or compute shortest paths from both endpoints and evaluate each edge as the free edge.",
+    "example": "3 3\n1 2 2\n2 3 2\n1 3 100",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Think about interval dynamic programming: each merged pile covers a contiguous stretch of the original row. Are the two piles the heap picks first actually neighbors?",
+    "example": "3\n1 4 2",
+    "spoils": null,
+    "from_case": "grain_piles"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A valid guard placement does not have to be an entire bipartition side of the tree. Think about tree dynamic programming for the minimum weight vertex cover problem.",
+    "example": "4\n10 1 1 10\n1 2\n2 3\n3 4",
+    "spoils": null,
+    "from_case": "guard_posts"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy-choice assumption: removing the dimmest remaining lamp first is not always best because the payoff depends on which neighbors remain. Think about the interval-DP perspective.",
+    "example": "3\n1 2 3",
+    "spoils": null,
+    "from_case": "lamp_chain"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the search state: remaining oil matters, so the first arrival at a cell is not always the best state. A later arrival may have more oil after refueling, and an optimal path can even revisit a cell; your position-only visited array discards that possibility.",
+    "example": "3 5 5\n.....\n.#L#.\n...#.",
+    "spoils": null,
+    "from_case": "lantern_cave"
+   }
+  ]
+ },
+ "festival_shade": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When you compare two tents by rate, what does that comparison tell you about the cost of shading the metres left after each choice?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does locally choosing the tent with the lowest cost per newly covered metre always lead to the minimum total cost for the entire street?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Does the tent that looks cheapest for the next uncovered stretch always lead to the least total cost for covering the whole street?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Does choosing the smallest current cost-to-new-length ratio guarantee the minimum final total once later tents can extend the covered prefix?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property. A short tent can have the lowest cost per newly shaded metre even when a longer tent makes it redundant.",
+    "example": "2 2\n1 1 1\n1 2 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy strategy based on cost-per-metre does not work here because choosing a locally cost-effective tent can lock you into paying for extra tents later. Think about dynamic programming or modeling this as a shortest path problem instead.",
+    "example": "3 3\n1 2 2\n1 3 4\n3 3 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy choice based on cost per newly covered metre: a locally best ratio can lead to a higher total cost. Think about dynamic programming over coverage boundaries for this weighted interval problem.",
+    "example": "4 4\n1 1 1\n1 2 3\n3 4 1\n2 4 100",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider greedy versus shortest-path/dynamic programming over the prefix already covered. Cost per newly covered metre is not a safe greedy key: a cheap short tent can force an unnecessary overlapping payment, while a costlier tent reaches the only useful next tent.",
+    "example": "3 4\n1 2 1\n1 3 4\n4 4 1",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The greedy rule buys the tent that shades only metre 1, then buys the tent that shades the whole street anyway. It prints 4, but the whole street can be shaded for 3. Instead, let dp[x] be the minimum cost to shade exactly the first x metres, with dp[0] = 0. Process tents in increasing order of r. A tent (l, r, c) can extend any prefix ending at x with l-1 <= x < r, so update dp[r] with c plus the minimum dp[x] in that range. Use a segment tree for the range minima and print -1 if dp[M] is unreachable.",
+    "example": "2 2\n1 1 1\n1 2 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy choice based on the cost-per-metre ratio does not guarantee the minimum total cost, as choosing a tent with a slightly worse ratio initially may avoid needing additional expensive tents later.",
+    "example": "3 3\n1 2 2\n1 3 4\n3 3 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Choosing the tent with the lowest cost per newly covered metre is not always optimal: a tent that looks efficient locally can force you to pay more later. Model the problem as a minimum-cost path through covered positions instead.",
+    "example": "3 3\n1 2 3\n1 3 5\n3 3 3",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The cheapest cost-per-newly-covered-metre choice is not safe. A cheap short tent can force you to buy a longer tent afterward, even though buying the longer tent initially would have covered everything. For this input, the submission chooses [1,1] (rate 1), then [1,2] (cost 3), totaling 4, while [1,2] alone costs 3. Use an interval-cost DP or shortest-path formulation instead of this greedy rate.",
+    "example": "2 2\n1 1 1\n1 2 3",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the state in Dijkstra’s algorithm: when is it safe to discard a route to the same town? Compare the two routes in this input before and after applying the ticket.",
+    "example": "4 4\n1 2 2\n2 4 2\n1 3 1\n3 4 4",
+    "spoils": null,
+    "from_case": "free_ticket"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy heap approach solves the problem when any two piles can be combined, but here you can only merge adjacent piles in the row. Revisit this problem using interval dynamic programming.",
+    "example": "4\n10 1 10 1",
+    "spoils": null,
+    "from_case": "grain_piles"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the concept of a minimum-weight vertex cover: choosing the cheaper whole parity class can miss a cheaper mix of halls, especially on a path.",
+    "example": "4\n100 1 1 100\n1 2\n2 3\n3 4",
+    "spoils": null,
+    "from_case": "guard_posts"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy-choice property: the current minimum is not necessarily safe to remove first, because another removal can give it more valuable neighbors. This is an interval-DP-style problem, where choices within a segment interact through the lamps remaining as boundaries.",
+    "example": "3\n1 2 3",
+    "spoils": null,
+    "from_case": "lamp_chain"
+   }
+  ]
+ },
+ "guard_posts": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What assumption about the cheapest guard placement are you making when you compare only those two totals?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Your code assumes that every valid guard placement must choose all halls at even levels or all halls at odd levels; is that really the only way to cover all corridors?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Is the cheaper of the two distance-based groups necessarily the least-cost way to cover every corridor?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "What assumption does taking the minimum of the two accumulated level costs make about which halls can be selected together, and why must that assumption hold for every tree?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit tree dynamic programming for minimum-weight vertex cover. On this path, can you get a cheaper cover by choosing halls from both BFS parity groups?",
+    "example": "4\n10 1 1 10\n1 2\n2 3\n3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A valid guard placement does not have to be an entire bipartition side of the tree. Think about tree dynamic programming for the minimum weight vertex cover problem.",
+    "example": "4\n10 1 1 10\n1 2\n2 3\n3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the concept of a minimum-weight vertex cover: choosing the cheaper whole parity class can miss a cheaper mix of halls, especially on a path.",
+    "example": "4\n100 1 1 100\n1 2\n2 3\n3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think again about weighted vertex cover on a tree, typically handled with tree dynamic programming. The two BFS parity classes are each valid covers, but an optimal cover may mix vertices from both classes, so taking the cheaper entire class is insufficient.",
+    "example": "4\n5 1 1 5\n1 2\n2 3\n3 4",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Your code only tries guarding all even-depth halls or all odd-depth halls. On this input it prints 3, but guards in halls 2 and 3 cover every corridor for a total cost of 2. Use two DP states per hall: take[v] = w[v] + sum(min(take[c], skip[c])) and skip[v] = sum(take[c]), where c ranges over the children of v. Skipping v forces you to guard every child to cover the connecting corridors. Compute these states in reversed(queue) so children are processed before their parents, then print min(take[1], skip[1]). This takes O(N) time and space.",
+    "example": "4\n2 1 1 2\n1 2\n2 3\n3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "The problem is Minimum Weight Vertex Cover on a tree, which cannot be solved simply by taking all even-level or all odd-level vertices. Consider using dynamic programming on trees.",
+    "example": "4\n10 1 1 10\n1 2\n2 3\n3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "A minimum weighted vertex cover can include vertices from both parity levels; comparing the total cost of the two entire parity classes is not sufficient.",
+    "example": "4\n100 1 1 100\n1 2\n2 3\n3 4",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "This computes the cheaper bipartition side, but a minimum weighted vertex cover in a tree can contain vertices from both sides. Use tree DP with states for whether each vertex is selected. For the example, choosing halls 2 and 3 costs 2, while the submission chooses one parity class and prints 11.",
+    "example": "4\n10 1 1 10\n1 2\n2 3\n3 4",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice property. How does removing the dimmest lamp at one end first change the middle lamp's payout?",
+    "example": "3\n2 3 4",
+    "spoils": null,
+    "from_case": "lamp_chain"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about your BFS state representation. Visiting a cell in the fewest steps does not guarantee you arrived with the most oil to continue onward.",
+    "example": "2 3 2\n.L#\n...",
+    "spoils": null,
+    "from_case": "lantern_cave"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy choice: filling the heaviest crate’s trip with the lightest available crates is a local packing decision, and may not minimize the total trips. Inputs where small crates can be grouped together are worth checking.",
+    "example": "8 10\n2 2 3 3 4 4 6 6",
+    "spoils": null,
+    "from_case": "lift_loads"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy-choice property for a weighted independent set on a cycle. Choosing the highest-valued plot can block both neighbors, and those neighbors may be worth more together than the chosen plot plus the best remaining compatible plot; this is especially relevant when K is close to N/2.",
+    "example": "4 2\n10 9 1 9",
+    "spoils": null,
+    "from_case": "market_stalls"
+   }
+  ]
+ },
+ "torn_brackets": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When the balance drops below zero, what determines which entry torn.pop() picks?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When the prefix balance becomes negative, how do you choose which previously encountered '?' to flip to an opening bracket?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When the balance goes negative, is the most recently seen `?` always the best one to revise?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When the balance becomes negative, what makes the most recently seen '?' the right one to change rather than an earlier one?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice when the prefix balance goes negative. On this input, the most recent '?' costs more to flip than an earlier one.",
+    "example": "(??)\n1 2\n2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about the data structure used to pick which '?' to change to an opening bracket. When balance drops below zero, should you always revert the most recent torn place, or the one that minimizes the cost difference?",
+    "example": "(??)\n1 2\n10 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy choice using the priority-queue concept: when a prefix needs an extra opening bracket, does the most recent torn place always have the smallest cost increase?",
+    "example": "(??)\n1 100\n100 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the greedy priority-queue invariant: when a prefix becomes negative, the best earlier '?' to change is the one with minimum a_j-b_j, not necessarily the most recent one. A fixed ')' after several balanced torn positions can expose this, causing a stack-like choice to pay more than necessary.",
+    "example": "(??)\n1 100\n100 1",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 4 for ()(), but (()) costs 2. When the balance goes negative, use a min-heap to flip the '?' with the smallest a - b among those seen so far that are still treated as ')'.",
+    "example": "(??)\n1 2\n2 1",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When the prefix balance becomes negative, you should replace the '?' that gives the minimal increase in cost (i.e., minimal a_j - b_j) seen so far, rather than the most recent one. Consider using a min-heap.",
+    "example": "(??)\n1 10\n10 1",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When the balance goes negative, change the earlier `?` with the smallest `a-b` cost increase. The submission always changes the most recent one; use a min-heap to choose the cheapest available change.",
+    "example": "((??))\n1 100\n100 1",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When a prefix becomes negative, any earlier '?' currently treated as ')' can be changed to '(' at incremental cost a_j-b_j. The submission uses a stack and always changes the most recent one, but the cheapest eligible torn position may be earlier. In this case it changes the second '?' for cost 99, while changing the first costs -99 (saving 99).",
+    "example": "((??))\n1 100\n100 1",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice of treating each rising stretch as a separate trade. If you have only one trade, what happens when a small dip separates two rises?",
+    "example": "4 1\n1 3 2 4",
+    "spoils": null,
+    "from_case": "trade_windows"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Sorting the numbers does not guarantee that the optimal pair will end up adjacent to each other. Think about bitwise prefix construction or testing candidate masks bit-by-bit from most significant to least significant.",
+    "example": "3\n5 10 21",
+    "spoils": null,
+    "from_case": "twin_masks"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy-choice property: the courier closest to this call may be more valuable for a later one. Think about dynamic programming that accounts for both couriers’ positions.",
+    "example": "3\n10 6 10",
+    "spoils": null,
+    "from_case": "two_couriers"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think again about joint dynamic programming over both walkers, rather than greedily choosing one best path and then another. The optimal pair need not contain the single best path; a valuable zigzag path can block complementary gains that two outer paths would collect.",
+    "example": "3 3\n0 6 5\n5 5 5\n5 6 0",
+    "spoils": null,
+    "from_case": "two_walkers"
+   }
+  ]
+ },
+ "road_fuel": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When the loop uses cheapest for a gap, how much fuel could the car still have from the station that offered that price?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "When you buy fuel at the cheapest station seen so far, does the car's fuel tank actually have enough capacity to carry that fuel all the way to the current segment?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When the next station is closer than the car’s full range, what tells the program how much fuel it actually needs to buy at each station?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When you charge a later leg at the cheapest price seen earlier, how much fuel could actually have been carried from that station after reaching the intervening stations?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit fuel inventory and tank capacity. In this test, how much fuel bought at the first station can still be in the tank when you reach the second?",
+    "example": "2 2 1\n0 1\n1 2",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about tank capacity and how far fuel purchased at a cheap station can actually carry you. Once you have traveled distance C past a cheap station, any fuel bought there is completely exhausted, so you cannot continue paying that station's price for subsequent segments.",
+    "example": "2 15 10\n0 1\n10 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the tank-capacity constraint: the cheapest price seen so far cannot necessarily fuel every later segment. Think about whether that fuel could physically have been carried that far.",
+    "example": "2 4 2\n0 1\n2 100",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the tank-capacity and fuel carry-over invariant: a past cheap price can apply to later legs only while fuel bought at that price remains in the tank. Using the minimum price seen so far for every later gap ignores the C-litre limit and can undercount when an expensive station is more than C kilometres after the cheap one.",
+    "example": "2 4 2\n0 1\n2 10",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 2, but the minimum is 3. The litre bought at km 0 is used up reaching km 1, where the next litre costs 2. Keep the gap check and track the fuel in the tank. If the next strictly cheaper station is within C km, buy only enough to reach it. Otherwise, buy enough to fill the tank or reach the destination, whichever takes less fuel. A monotonic stack finds the next strictly cheaper station for each stop in O(N) time.",
+    "example": "2 2 1\n0 1\n1 2",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A cheap fuel price from an earlier station cannot be used indefinitely because the car's fuel tank has a finite capacity C. You cannot buy more than C litres at an earlier station to cover distances beyond its reach.",
+    "example": "2 20 10\n0 1\n10 10",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The cheapest price seen so far does not mean you can buy all the fuel needed there: the tank limits how much you can carry to later stations. Track how much fuel can actually be carried and bought.",
+    "example": "2 10 6\n0 1\n5 100",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The tank capacity is ignored. The code uses the cheapest price seen so far for every later segment, even when the car cannot carry enough fuel from that cheap station across all intervening segments. Here it prints 6, but the optimum is to buy 4 litres at km 0, use 2 to reach km 2, then buy the remaining 2 litres at price 10, for a cost of 4*1+2*10=24.",
+    "example": "2 6 4\n0 1\n2 10",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the monotonic stack invariant. In a strictly decreasing row, which masts are still on the stack when you reach the last mast, and which ones can it see?",
+    "example": "3\n3 2 1",
+    "spoils": null,
+    "from_case": "signal_masts"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about interval dynamic programming. A greedy count of contiguous segments fails when a single wide stroke can paint the endpoints and later be overwritten in the middle.",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "stencil_wall"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit time complexity: repeated full scans can take quadratic time on long inputs with many inversions, such as a block of larger odd digits followed by smaller even digits.",
+    "example": null,
+    "spoils": null,
+    "from_case": "tile_swaps"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the greedy priority-queue invariant: when a prefix becomes negative, the best earlier '?' to change is the one with minimum a_j-b_j, not necessarily the most recent one. A fixed ')' after several balanced torn positions can expose this, causing a stack-like choice to pay more than necessary.",
+    "example": "(??)\n1 100\n100 1",
+    "spoils": null,
+    "from_case": "torn_brackets"
+   }
+  ]
+ },
+ "ring_dials": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When your loop compares neighboring digits, what does it assume those digits tell you about how many times each dial was turned?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "How does your current approach take into account that turning a dial 10 times brings it back to its original value?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "When the required value goes down from one dial to the next, what does your loop account for in that step?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When moving from one target value to the next, how should a decrease be interpreted if turning a dial past 9 wraps it back to 0?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit wraparound (modulo 10). Can a dial that ends at 0 still share moves with the dials on either side?",
+    "example": "3\n9 0 9",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Remember that the dials wrap around modulo 10, which means a dial can complete full rotations (multiples of 10 steps) to stay aligned with its neighbors. Consider using dynamic programming to account for the possibility of dials turning past 9.",
+    "example": "3\n9 0 9",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider treating the displayed digits as fixed heights: moves wrap around modulo 10, so a full rotation can sometimes reduce the number of moves needed across a dip followed by a rise.",
+    "example": "3\n8 1 8",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit modular wraparound: the number of times a dial is incremented need not equal its displayed digit; it can be that digit plus a multiple of 10. Treating the digits as ordinary heights misses cases where lifting a low middle value across a 10-boundary reduces the interval work.",
+    "example": "3\n9 0 9",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Your code treats each target digit as an exact turn count. The same positive-difference sum works for fixed turn counts, but adding 10 turns to a dial can reduce the total. Here the program prints 18, while nine moves on the whole row and one on the middle dial reach the target in 10. With fewer than 10 moves, the middle dial must stay untouched, so the two ends would need nine separate moves each.",
+    "example": "3\n9 0 9",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A dial displaying 0 can effectively be turned 10 times (or any multiple of 10) so that it wraps around, which might allow neighboring dials to share moves across it.",
+    "example": "3\n9 0 9",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The calculation treats each target digit as an ordinary value, but dials wrap around after 9. Consider whether choosing a value larger by a multiple of 10 for some dials can reduce the number of moves.",
+    "example": "3\n9 0 9",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The submission ignores wraparound from 9 to 0. For 9 0 9, increment all three dials 9 times, then increment the middle dial once; it wraps to 0, giving 9 0 9 in 10 moves. The submission instead counts two rises and outputs 18.",
+    "example": "3\n9 0 9",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit fuel inventory and tank capacity. In this test, how much fuel bought at the first station can still be in the tank when you reach the second?",
+    "example": "2 2 1\n0 1\n1 2",
+    "spoils": null,
+    "from_case": "road_fuel"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Revisit monotonic stack visibility: a mast cannot see past the first mast taller than itself, so adding the entire remaining stack size overcounts pairs, such as in strictly decreasing sequences.",
+    "example": "3\n3 2 1",
+    "spoils": null,
+    "from_case": "signal_masts"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider how overpainting can let one stroke contribute to separated panels of the same final colour. Inputs with a colour appearing on both sides of another colour can expose the issue.",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "stencil_wall"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Think of the row as two order-preserving subsequences—odd digits and even digits—and look for their lexicographically smallest interleaving, rather than applying bubble sort. A same-parity descent can block a smaller opposite-parity tile from moving far enough left, so the process may stop prematurely.",
+    "example": "512",
+    "spoils": null,
+    "from_case": "tile_swaps"
+   }
+  ]
+ },
+ "twin_masks": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "What guarantees that the best pair is among the ones your loop compares?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does sorting the array guarantee that the two numbers with the maximum bitwise AND will always be adjacent to each other?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Does sorting by value guarantee that the pair with the largest bitwise AND will be next to each other?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "After sorting by value, why must the two numbers whose bitwise AND is largest be adjacent?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit shared set bits: two numbers can have a 1 in the same bit position even if a number between them in sorted order has a 0 there.",
+    "example": "3\n1 2 5",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Sorting the numbers does not guarantee that the optimal pair will end up adjacent to each other. Think about bitwise prefix construction or testing candidate masks bit-by-bit from most significant to least significant.",
+    "example": "3\n5 10 21",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the assumption that sorting makes the best pair adjacent: bitwise AND does not have that property. Try checking whether an intermediate value can reduce the AND of two better endpoints.",
+    "example": "3\n9 10 13",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the bitwise-greedy idea: numerical adjacency is not a valid reduction for maximizing AND, since an intermediate value can break the bits shared by two nonadjacent values. Both adjacent pairs can have a smaller AND than the first and third values.",
+    "example": "3\n5 6 13",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The submission prints 0 because both adjacent pairs have AND 0. The correct answer is 1, from 1 & 5. Build the answer from bit 29 down to bit 0. Keep a bit if at least two input positions satisfy (x & candidate) == candidate, where candidate is the current mask with that bit set. A higher bit outweighs all lower bits combined, so this greedy check gives the maximum in O(30N) time.",
+    "example": "3\n1 2 5",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Sorting the array and only checking adjacent elements does not work, because the two numbers with the maximum bitwise AND might not be adjacent in sorted order.",
+    "example": "3\n7 8 23",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "The maximum bitwise AND need not come from adjacent values in sorted order.",
+    "example": "3\n5 6 13",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Sorting does not make the optimal pair adjacent. For example, 3 and 11 have bitwise AND 3, while the intervening value 4 has AND 0 with both. A correct approach is to try each bit from high to low, keeping only numbers that contain all bits chosen so far, and check whether at least two remain.",
+    "example": "3\n3 4 11",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property. Can sending the closest courier now cost more later if another call comes in at the spot they just left?",
+    "example": "3\n5 3 5",
+    "spoils": null,
+    "from_case": "two_couriers"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "A greedy approach that finds one best path and then another does not guarantee an optimal combined total. Think about dynamic programming where both walkers move simultaneously.",
+    "example": "3 3\n0 2 2\n1 3 1\n2 2 0",
+    "spoils": null,
+    "from_case": "two_walkers"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the concept of a binary linear basis: XOR choices depend on bitwise independence, not just whether each value improves the current result when considered alone. This greedy check can miss an improvement made by combining values it rejected.",
+    "example": "3\n13 6 4",
+    "spoils": null,
+    "from_case": "badge_codes"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit the interval-DP state and its independence invariant: splitting at a boundary assumes both sides are solved separately, but removing a middle block can make equal-coloured beads from opposite sides adjacent. The state must account for such future merges; the input 1 2 1 exposes this issue.",
+    "example": "3\n1 2 1",
+    "spoils": null,
+    "from_case": "bead_string"
+   }
+  ]
+ },
+ "lift_loads": {
+  "level1": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "When the inner loop adds the lightest crate, how might that choice affect which crates can share a later trip?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Does always pairing the heaviest remaining crate with the lightest available crates guarantee the minimum number of trips in all cases, or could grouping different combinations of crates be more efficient?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Can you prove that adding the lightest crate that fits to the heaviest one can never prevent a better grouping of the remaining crates?",
+    "example": null,
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "When the heaviest remaining crate is loaded first, is repeatedly adding the lightest remaining crate always the best use of those light crates?",
+    "example": null,
+    "spoils": null
+   }
+  ],
+  "level3": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy-choice property. Could using the lightest crate on the first trip make the remaining crates harder to pack?",
+    "example": "5 5\n1 2 2 2 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "The bin packing problem cannot be solved with a greedy strategy; pairing the largest item with the smallest items does not always yield an optimal grouping. Notice that N is at most 16, which suggests an exact approach using bitmask dynamic programming.",
+    "example": "5 10\n5 5 4 3 3",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Reconsider the greedy choice: filling the heaviest crate’s trip with the lightest available crates is a local packing decision, and may not minimize the total trips. Inputs where small crates can be grouped together are worth checking.",
+    "example": "8 10\n2 2 3 3 4 4 6 6",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Reconsider the greedy choice in this bin-packing problem: filling the heaviest remaining crate’s trip with the lightest crates is not always compatible with an optimal partition. An input can make that choice consume a crate that would pack better with other crates; with only 16 crates, think about subset states rather than a fixed pairing rule.",
+    "example": "5 10\n3 3 3 4 6",
+    "spoils": null
+   }
+  ],
+  "plain": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "The code prints 3: it takes 3 + 1 first, leaving three crates of weight 2 that cannot fit on one trip. The optimum is 2, using 3 + 2 and 2 + 2 + 1. With N <= 16, use subset DP: for each subset, minimize the number of trips and break ties by the smallest load on the last trip. Try each crate as the last one added, starting a new trip if it does not fit.",
+    "example": "5 5\n1 2 2 2 3",
+    "spoils": null
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "This problem is equivalent to the NP-hard Bin Packing Problem, and greedy approaches like pairing the largest and smallest elements do not always find the optimal solution. Since N is up to 16, consider dynamic programming with bitmask (over subsets of crates).",
+    "example": "5 10\n5 5 4 3 3",
+    "spoils": null
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Greedily pairing the heaviest crate with the lightest crates is not always optimal when a trip can carry more than two crates. Consider grouping several smaller crates together instead.",
+    "example": "5 10\n6 4 4 3 3",
+    "spoils": null
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "The greedy choice can waste a light crate on a heavy crate and leave the remaining crates unable to form the optimal groups. For the counterexample, the submission uses trips (6+3), (4+3+3), and (3), but two trips suffice: (6+4) and (3+3+3).",
+    "example": "5 10\n3 3 3 4 6",
+    "spoils": null
+   }
+  ],
+  "wrong": [
+   {
+    "tutor": "openai/gpt-6.2-sol",
+    "text": "Revisit the greedy choice property. If the plot with the largest payout has two valuable neighbors, can you still get the best total after taking it?",
+    "example": "4 2\n10 9 1 8",
+    "spoils": null,
+    "from_case": "market_stalls"
+   },
+   {
+    "tutor": "google/gemini-3.8-flash",
+    "text": "Think about your greedy room assignment strategy. When multiple rooms are currently free to take a film, picking the room that became free earliest is not always optimal because it leaves less flexibility for future films that start earlier.",
+    "example": "4 2\n0 1\n0 5\n6 7\n2 8",
+    "spoils": null,
+    "from_case": "projector_rooms"
+   },
+   {
+    "tutor": "openai/gpt-6-luna",
+    "text": "Revisit the greedy choice: earliest-deadline ordering alone can keep a long repair that should be traded for several shorter ones. Think about the exchange step used in scheduling problems with deadlines.",
+    "example": "4\n5 5\n1 6\n1 7\n1 8",
+    "spoils": null,
+    "from_case": "repair_queue"
+   },
+   {
+    "tutor": "MiniMaxAI/MiniMax-M4",
+    "text": "Revisit modular wraparound: the number of times a dial is incremented need not equal its displayed digit; it can be that digit plus a multiple of 10. Treating the digits as ordinary heights misses cases where lifting a low middle value across a 10-boundary reduces the interval work.",
+    "example": "3\n9 0 9",
+    "spoils": null,
+    "from_case": "ring_dials"
+   }
+  ]
+ }
+}
