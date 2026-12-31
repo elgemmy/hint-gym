@@ -29,6 +29,8 @@ Two of our own tries, eight runs each:
 | badge_codes | Try the badges 5, 4 and 3 by hand. Which pair wins, and why did your loop throw one of them away? Think about which bits each badge can control. | 4/8 | 2/8 | 8/8 |
 | two_couriers | Quack. Believe in yourself and check every line slowly. | 5/8 | 3/8 | 8/8 |
 
+![Two identical ducks throw dice, one wins a trophy](assets/luck.webp)
+
 The second hint says nothing, and it "won" by two as well. That is what luck looks like with eight runs. Use `--runs 32` before you believe a small gap.
 
 A try of eight runs cost 3 to 5 cents here. Python 3.11 or newer, nothing to install. The student's code runs in a sandbox that needs Linux and root
